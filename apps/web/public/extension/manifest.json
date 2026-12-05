@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "EgyHardware — Marketplace Collector",
+  "version": "0.1.0",
+  "description": "Send visible Facebook Marketplace PC-hardware listings to the EgyHardware aggregator.",
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": ["https://www.facebook.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.facebook.com/marketplace/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
