@@ -32,6 +32,7 @@ const en = {
     hasPriceOnly: 'With price only',
     minPrice: 'Min price',
     maxPrice: 'Max price',
+    medianPrice: 'Median price',
     clearFilters: 'Clear filters',
     noResults: 'No matching results',
   },

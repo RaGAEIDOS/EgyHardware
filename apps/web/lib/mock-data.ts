@@ -18,6 +18,39 @@ export interface MockListing {
   isActive?: boolean;
 }
 
+export interface MockProduct {
+  id: string;
+  name: string;
+  category: string;
+  brand?: string;
+  model: string;
+  minPrice: number | null;
+  medianPrice: number | null;
+  maxPrice: number | null;
+  condition: string;
+  history: Array<{ priceEgp: number; recordedAt: string }>;
+}
+
+export const mockProducts: MockProduct[] = [
+  {
+    id: 'nvidia-rtx-3060',
+    name: 'RTX 3060 12GB',
+    category: 'GPU',
+    brand: 'NVIDIA',
+    model: 'RTX 3060',
+    minPrice: 5200,
+    medianPrice: 6800,
+    maxPrice: 7500,
+    condition: 'new',
+    history: [
+      { priceEgp: 8200, recordedAt: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString() },
+      { priceEgp: 7900, recordedAt: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000).toISOString() },
+      { priceEgp: 7500, recordedAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString() },
+      { priceEgp: 6800, recordedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString() },
+    ],
+  },
+];
+
 export const mockListings: MockListing[] = [
   {
     id: 'm1',

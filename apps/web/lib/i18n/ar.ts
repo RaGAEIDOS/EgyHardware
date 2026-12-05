@@ -32,6 +32,7 @@ const ar = {
     hasPriceOnly: 'به سعر فقط',
     minPrice: 'الحد الأدنى',
     maxPrice: 'الحد الأقصى',
+    medianPrice: 'الوسيط',
     clearFilters: 'مسح الفلاتر',
     noResults: 'لا توجد نتائج مطابقة',
   },

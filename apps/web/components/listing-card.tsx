@@ -2,8 +2,10 @@
 
 import { Badge } from '@/components/ui/badge';
 import { useI18n } from '@/lib/i18n';
+import { assessDeal } from '@/lib/deal';
 import { formatPrice, timeAgo } from '@/lib/format';
 import type { MockListing } from '@/lib/mock-data';
+import { mockListings } from '@/lib/mock-data';
 
 interface ListingCardProps {
   listing: MockListing;
@@ -33,6 +35,16 @@ export function ListingCard({ listing }: ListingCardProps) {
           <Badge variant="outline">{listing.source}</Badge>
           <Badge>{conditionLabel}</Badge>
         </div>
+        {(() => {
+          const dealLabel = assessDeal(listing, mockListings);
+          if (dealLabel === 'good-deal') {
+            return <Badge variant="deal">{t('listing.deal')}</Badge>;
+          }
+          if (dealLabel === 'scam') {
+            return <Badge variant="scam">{t('listing.scam')}</Badge>;
+          }
+          return null;
+        })()}
         <h3 className="text-base font-semibold leading-tight">
           <a href={href} target="_blank" rel="noopener noreferrer" className="hover:underline">
             {listing.title}

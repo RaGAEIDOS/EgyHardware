@@ -12,6 +12,16 @@ export function median(values: number[]): number | null {
   return medianValue;
 }
 
+export type DealLabel = 'good-deal' | 'scam' | 'normal';
+
+export function assessDeal(listing: PricedListing, peers: PricedListing[]): DealLabel | null {
+  const ratio = dealRatio(listing, peers);
+  if (ratio === null) return null;
+  if (ratio <= 0.6) return 'scam';
+  if (ratio <= 0.85) return 'good-deal';
+  return 'normal';
+}
+
 export function dealRatio(listing: PricedListing, peers: PricedListing[]): number | null {
   if (!listing.model || listing.priceEgp === null) return null;
   const prices = peers

@@ -1,4 +1,4 @@
-import type { Category, ConnectorCondition, RawListing, SourceType } from './types';
+import type { Category, ConnectorCondition, RawListing, SourceStatus, SourceType } from './types';
 
 export interface SearchOptions {
   city?: string;
@@ -16,6 +16,8 @@ export interface SourceConnector {
   type: SourceType;
   condition: ConnectorCondition;
   rateLimitMs: number;
+  /** Operational status, e.g. 'limited' when a source is expected to be bot-blocked. */
+  status?: SourceStatus;
   /** Live search. Must never throw for a single broken source in the runner. */
   search(query: string, opts?: SearchOptions): Promise<RawListing[]>;
   /** Scheduled crawl. Optional. */

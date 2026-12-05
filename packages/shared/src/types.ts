@@ -18,6 +18,8 @@ export type Category = (typeof CATEGORIES)[number];
 
 export type SourceType = 'store' | 'classified' | 'social';
 
+export type SourceStatus = 'active' | 'limited' | 'disabled';
+
 /** Normalized condition of a listing (open-box included). */
 export type Condition = 'new' | 'used' | 'open-box';
 
