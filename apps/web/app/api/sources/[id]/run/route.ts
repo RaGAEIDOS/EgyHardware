@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { runSource } from '@egy/scraper';
 
 export const dynamic = 'force-dynamic';
 
@@ -8,6 +7,8 @@ interface RouteContext {
 }
 
 export async function POST(request: NextRequest, context: RouteContext) {
-  const outcome = await runSource(context.params.id);
+  const scraperBaseUrl = process.env.SCRAPER_BASE_URL ?? 'http://localhost:3001';
+  const response = await fetch(`${scraperBaseUrl}/run?sourceId=${context.params.id}`);
+  const outcome = await response.json();
   return NextResponse.json({ outcome });
 }
