@@ -148,6 +148,16 @@
     box-shadow: inset 0 0 0 1px hsl(0 0% 100% / 0.3);
   }
 
+  body:has([data-build-dock]) footer {
+    padding-bottom: 5.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    body:has([data-build-dock]) footer {
+      padding-bottom: 0;
+    }
+  }
+
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;

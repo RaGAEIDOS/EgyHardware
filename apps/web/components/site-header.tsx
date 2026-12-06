@@ -47,7 +47,7 @@ export function SiteHeader() {
             <LogoIcon className="h-5.5 w-5.5" width={22} height={22} />
           </span>
           <span className="min-w-0">
-            <span className="block text-[17px] font-extrabold leading-tight tracking-tight" dir="ltr">
+            <span className="block truncate text-[17px] font-extrabold leading-tight tracking-tight" dir="ltr">
               Egy<span className="text-primary">Hardware</span>
             </span>
             <span className="hidden truncate text-[11px] text-muted-foreground sm:block">{t('header.tagline')}</span>
@@ -90,7 +90,7 @@ export function SiteHeader() {
             className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border/80 bg-background/60 px-2.5 text-xs font-bold text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
           >
             <GlobeIcon className="h-4 w-4" />
-            <span>{t('header.languageShort')}</span>
+            <span className="hidden min-[380px]:inline">{t('header.languageShort')}</span>
           </button>
           <ThemeToggle label={t('header.theme')} />
           <button

@@ -290,6 +290,7 @@ const ar = {
     presetBalanced: 'متوازنة',
     presetPerformance: 'احترافية',
     summary: 'ملخص التجميعة',
+    viewSummary: 'الملخص',
     components: 'المكونات',
     buyList: 'قائمة الشراء',
     copyList: 'نسخ القائمة',

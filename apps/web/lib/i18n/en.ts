@@ -290,6 +290,7 @@ const en = {
     presetBalanced: 'Balanced',
     presetPerformance: 'Performance',
     summary: 'Build summary',
+    viewSummary: 'Summary',
     components: 'Components',
     buyList: 'Buy list',
     copyList: 'Copy list',

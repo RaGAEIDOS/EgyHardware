@@ -443,7 +443,7 @@ export function BuildStudio({
   }
 
   return (
-    <main className="container-page pb-16 pt-6">
+    <main className="container-page pb-24 pt-6 lg:pb-16">
       <section className="relative overflow-hidden rounded-3xl border border-border/70 bg-gradient-to-br from-primary/15 via-card to-card p-6 sm:p-8">
         <div className="absolute -end-12 -top-16 h-56 w-56 rounded-full bg-primary/15 blur-3xl" />
         <div className="absolute inset-0 bg-grid opacity-25 [mask-image:radial-gradient(ellipse_65%_85%_at_82%_0%,black,transparent)]" />
@@ -567,7 +567,7 @@ export function BuildStudio({
       </section>
 
       <div className="mt-5 grid gap-5 lg:grid-cols-[1fr_340px]">
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
           {displayedGroups.map((group) => (
             <section key={group.key}>
               <div className="mb-3 flex items-center justify-between gap-2">
@@ -585,7 +585,7 @@ export function BuildStudio({
           </p>
         </div>
 
-        <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
+        <aside id="build-summary" className="min-w-0 scroll-mt-24 space-y-4 lg:sticky lg:top-24 lg:self-start">
           <div className="surface p-4">
             <div className="flex items-start justify-between gap-2">
               <h2 className="text-sm font-extrabold">{t('builder.summary')}</h2>
@@ -841,6 +841,40 @@ export function BuildStudio({
           </div>
         </aside>
       </div>
+
+      {selectedParts.length > 0 ? (
+        <div
+          role="region"
+          aria-label={t('builder.summary')}
+          data-build-dock
+          className="fixed inset-x-3 bottom-3 z-40 lg:hidden print:hidden"
+        >
+          <div className="mx-auto flex max-w-3xl items-center gap-2.5 rounded-2xl border border-border/80 bg-background p-3 shadow-2xl shadow-black/20 backdrop-blur">
+            <div className="min-w-0 flex-1">
+              <p className="text-[10px] text-muted-foreground">
+                {selectedParts.length} {t('builder.selectedCount')}
+              </p>
+              <p className="text-lg font-extrabold leading-tight tabular-nums">
+                {formatPrice(assessment.totalEgp, lang)}
+              </p>
+            </div>
+            <span
+              className={cn(
+                'shrink-0 rounded-full border px-2 py-0.5 text-[9px] font-bold',
+                scoreClasses(assessment.score),
+              )}
+            >
+              {scoreLabel}
+            </span>
+            <a
+              href="#build-summary"
+              className="inline-flex h-10 shrink-0 items-center justify-center rounded-xl bg-primary px-3.5 text-xs font-bold text-primary-foreground transition-colors hover:bg-primary/90"
+            >
+              {t('builder.viewSummary')}
+            </a>
+          </div>
+        </div>
+      ) : null}
 
       {activeSlot ? (
         <div className="fixed inset-0 z-[70] print:hidden">
