@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { useI18n } from '@/lib/i18n';
+import { CATEGORY_LABELS } from '@/lib/categories';
 import { formatPrice, timeAgo } from '@/lib/format';
 import { formatCity } from '@/lib/market/cities';
 import type { MarketListing } from '@/lib/market/types';
@@ -35,6 +36,7 @@ export function ListingCard({ listing, dealLabel = null, peerCount, productHref 
         ? t('conditions.used')
         : t('conditions.openBox');
   const sourceName = lang === 'ar' ? listing.sourceNameAr : listing.sourceName;
+  const categoryLabel = CATEGORY_LABELS[listing.category]?.[lang] ?? listing.category;
   const city = formatCity(listing.city, lang);
   const priceDrop =
     listing.previousPriceEgp !== null && listing.previousPriceEgp !== undefined && listing.priceEgp !== null
@@ -47,7 +49,7 @@ export function ListingCard({ listing, dealLabel = null, peerCount, productHref 
         href={listing.url}
         target="_blank"
         rel="noopener noreferrer nofollow"
-        className="relative block aspect-[4/3] overflow-hidden bg-muted"
+        className="product-stage relative block aspect-square overflow-hidden border-b border-border/60"
         aria-label={`${listing.title} — ${t('listing.viewOriginal')}`}
       >
         {showImage ? (
@@ -57,13 +59,16 @@ export function ListingCard({ listing, dealLabel = null, peerCount, productHref 
             alt={listing.title}
             loading="lazy"
             referrerPolicy="no-referrer"
+            draggable={false}
             onError={() => setImageFailed(true)}
-            className="h-full w-full object-contain p-3 transition-transform duration-300 group-hover:scale-[1.03]"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
           />
         ) : (
-          <span className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-muted to-secondary text-muted-foreground">
-            <CategoryIcon category={listing.category} className="h-9 w-9 opacity-60" />
-            <span className="px-4 text-center text-[11px] font-medium opacity-70">{listing.category}</span>
+          <span className="flex h-full w-full flex-col items-center justify-center gap-2 text-slate-500">
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/75 shadow-sm ring-1 ring-slate-900/5">
+              <CategoryIcon category={listing.category} className="h-6 w-6 text-slate-400" />
+            </span>
+            <span className="px-4 text-center text-[11px] font-bold text-slate-500">{categoryLabel}</span>
           </span>
         )}
 
@@ -104,7 +109,7 @@ export function ListingCard({ listing, dealLabel = null, peerCount, productHref 
           </span>
         ) : null}
 
-        <span className="absolute bottom-2 start-2 inline-flex max-w-[calc(100%-1rem)] items-center gap-1 rounded-full bg-background/85 px-2.5 py-1 text-[11px] font-medium text-foreground backdrop-blur">
+        <span className="absolute bottom-2 start-2 inline-flex max-w-[calc(100%-1rem)] items-center gap-1 rounded-full bg-slate-900/75 px-2.5 py-1 text-[11px] font-medium text-white shadow-sm ring-1 ring-white/10 backdrop-blur">
           <span className="truncate">{sourceName}</span>
         </span>
       </a>

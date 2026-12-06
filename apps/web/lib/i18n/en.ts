@@ -242,6 +242,8 @@ const en = {
   builder: {
     title: 'PC build studio',
     subtitle: 'Pick your parts, calculate the total and check compatibility before buying.',
+    progress: 'Build progress',
+    buildEmpty: 'Empty',
     budget: 'Your budget (EGP)',
     total: 'Total',
     remaining: 'Remaining',

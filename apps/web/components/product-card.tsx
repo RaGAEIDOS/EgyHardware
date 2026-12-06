@@ -4,26 +4,22 @@ import type { ProductGroupSummary } from '@/lib/market/types';
 import { formatPrice } from '@/lib/format';
 import { CATEGORY_LABELS } from '@/lib/categories';
 import { CategoryIcon, StoreIcon } from './icons';
+import { ExternalImage } from './external-image';
 
 export function ProductCard({ product, dict, lang }: { product: ProductGroupSummary; dict: Dictionary; lang: Lang }) {
   return (
     <Link
       href={`/products/${product.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border/80 bg-card transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border/80 bg-card transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5"
     >
-      <div className="relative flex h-36 items-center justify-center overflow-hidden border-b border-border/60 bg-gradient-to-br from-muted/70 to-secondary/40">
-        {product.imageUrl ? (
-          <img
-            src={product.imageUrl}
-            alt={product.name}
-            loading="lazy"
-            referrerPolicy="no-referrer"
-            className="h-full w-full object-contain p-4 transition-transform duration-300 group-hover:scale-105"
-          />
-        ) : (
-          <CategoryIcon category={product.category} className="h-10 w-10 text-muted-foreground/50" />
-        )}
-        <span className="absolute start-2.5 top-2.5 rounded-full bg-background/85 px-2.5 py-0.5 text-[10px] font-bold text-muted-foreground backdrop-blur">
+      <div className="product-stage relative flex h-40 items-center justify-center overflow-hidden border-b border-border/60">
+        <ExternalImage
+          src={product.imageUrl}
+          alt={product.name}
+          className="h-full w-full object-contain p-3 transition-transform duration-500 group-hover:scale-105"
+          fallback={<CategoryIcon category={product.category} className="h-10 w-10 text-slate-400/70" />}
+        />
+        <span className="absolute start-2.5 top-2.5 rounded-full bg-white/85 px-2.5 py-0.5 text-[10px] font-bold text-slate-600 shadow-sm ring-1 ring-black/5 backdrop-blur">
           {lang === 'ar' ? CATEGORY_LABELS[product.category]?.ar : CATEGORY_LABELS[product.category]?.en}
         </span>
       </div>

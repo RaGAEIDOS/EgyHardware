@@ -107,12 +107,12 @@ export default function ProductPage({ params }: ProductPageProps) {
       </nav>
 
       <section className="grid gap-6 lg:grid-cols-[1fr_1.05fr]">
-        <div className="surface flex min-h-[280px] items-center justify-center overflow-hidden p-6">
+        <div className="product-stage surface flex min-h-[280px] items-center justify-center overflow-hidden p-4 sm:p-6">
           <ExternalImage
             src={product.imageUrl}
             alt={product.name}
-            className="max-h-[360px] w-full object-contain"
-            fallback={<CategoryIcon category={product.category} className="h-24 w-24 text-muted-foreground/30" />}
+            className="max-h-[380px] w-full object-contain drop-shadow-sm"
+            fallback={<CategoryIcon category={product.category} className="h-24 w-24 text-slate-400/60" />}
           />
         </div>
 

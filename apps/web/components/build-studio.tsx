@@ -50,6 +50,14 @@ const SLOT_ORDER: BuilderSlot[] = [
   'monitor',
 ];
 
+const REQUIRED_SLOTS = SLOT_ORDER.filter((slot) => SLOT_META[slot].required);
+
+const PRESET_OPTIONS: Array<[PresetKind, string]> = [
+  ['budget', 'builder.presetBudget'],
+  ['balanced', 'builder.presetBalanced'],
+  ['performance', 'builder.presetPerformance'],
+];
+
 function selectionFromIds(options: BuilderOptions, ids: string[]): BuildSelection {
   const wanted = new Set(ids);
   const selection: BuildSelection = {};
@@ -136,7 +144,19 @@ export function BuildStudio({
         ? t('builder.warning')
         : assessment.score === 'incompatible'
           ? t('builder.incompatible')
-          : t('builder.empty');
+          : t('builder.buildEmpty');
+
+  const requiredSelected = REQUIRED_SLOTS.filter((slot) => selection[slot]).length;
+  const requiredPercent = Math.round((requiredSelected / REQUIRED_SLOTS.length) * 100);
+  const presetSummaries = useMemo(
+    () =>
+      PRESET_OPTIONS.map(([kind, label]) => ({
+        kind,
+        label,
+        totalEgp: assessBuild(buildPreset(options, kind)).totalEgp,
+      })),
+    [options],
+  );
 
   const pickerOptions = useMemo(() => {
     if (!activeSlot) return [];
@@ -426,39 +446,123 @@ export function BuildStudio({
     <main className="container-page pb-16 pt-6">
       <section className="relative overflow-hidden rounded-3xl border border-border/70 bg-gradient-to-br from-primary/15 via-card to-card p-6 sm:p-8">
         <div className="absolute -end-12 -top-16 h-56 w-56 rounded-full bg-primary/15 blur-3xl" />
-        <div className="relative max-w-3xl">
-          <span className="chip border-primary/30 bg-primary/10 text-primary">
-            <SparkIcon className="h-3.5 w-3.5" />
-            {t('builder.title')}
-          </span>
-          <h1 className="mt-3 text-2xl font-extrabold tracking-tight sm:text-4xl">{t('builder.title')}</h1>
-          <p className="mt-2 text-sm leading-7 text-muted-foreground">{t('builder.subtitle')}</p>
-          <p className="mt-1.5 text-xs leading-6 text-muted-foreground">{t('builder.presetHint')}</p>
-        </div>
-
-        <div className="relative mt-5 flex flex-wrap items-center gap-2">
-          <span className="text-[11px] font-semibold text-muted-foreground">{t('builder.preset')}:</span>
-          {(
-            [
-              ['budget', 'builder.presetBudget'],
-              ['balanced', 'builder.presetBalanced'],
-              ['performance', 'builder.presetPerformance'],
-            ] as Array<[PresetKind, string]>
-          ).map(([kind, label]) => (
-            <button
-              key={kind}
-              type="button"
-              onClick={() => applyPreset(kind)}
-              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-background/80 px-3 text-xs font-semibold text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
-            >
+        <div className="absolute inset-0 bg-grid opacity-25 [mask-image:radial-gradient(ellipse_65%_85%_at_82%_0%,black,transparent)]" />
+        <div className="relative grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-center">
+          <div>
+            <span className="chip border-primary/30 bg-primary/10 text-primary">
               <SparkIcon className="h-3.5 w-3.5" />
-              {t(label)}
-            </button>
-          ))}
-          <span className="ms-auto hidden items-center gap-1 text-[11px] text-muted-foreground sm:flex">
-            <CartIcon className="h-3.5 w-3.5 text-primary" />
-            {selectedParts.length} {t('builder.selectedCount')}
-          </span>
+              {t('builder.title')}
+            </span>
+            <h1 className="mt-3 text-2xl font-extrabold tracking-tight sm:text-4xl">{t('builder.title')}</h1>
+            <p className="mt-2 max-w-2xl text-sm leading-7 text-muted-foreground">{t('builder.subtitle')}</p>
+            <p className="mt-1.5 text-xs leading-6 text-muted-foreground">{t('builder.presetHint')}</p>
+
+            <div className="mt-5 flex flex-wrap items-center gap-2">
+              <span className="text-[11px] font-semibold text-muted-foreground">{t('builder.preset')}:</span>
+              {presetSummaries.map((preset) => (
+                <button
+                  key={preset.kind}
+                  type="button"
+                  onClick={() => applyPreset(preset.kind)}
+                  className="group inline-flex min-h-[44px] items-center gap-2 rounded-full border border-border bg-background/80 px-3.5 text-start text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                >
+                  <SparkIcon className="h-3.5 w-3.5 shrink-0 text-primary" />
+                  <span className="flex flex-col leading-tight">
+                    <span className="text-xs font-semibold">{t(preset.label)}</span>
+                    <span className="text-[9px] font-medium tabular-nums text-muted-foreground group-hover:text-primary/70">
+                      {preset.totalEgp > 0 ? formatPrice(preset.totalEgp, lang) : '—'}
+                    </span>
+                  </span>
+                </button>
+              ))}
+              <span className="ms-auto hidden items-center gap-1 text-[11px] text-muted-foreground sm:flex">
+                <CartIcon className="h-3.5 w-3.5 text-primary" />
+                {selectedParts.length} {t('builder.selectedCount')}
+              </span>
+            </div>
+          </div>
+
+          <div className="hidden lg:block">
+            <div className="rounded-2xl border border-border/70 bg-background/70 p-4 shadow-lg shadow-primary/5 backdrop-blur">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-xs font-bold">{t('builder.progress')}</h2>
+                <span
+                  className={cn(
+                    'rounded-full border px-2 py-0.5 text-[9px] font-bold',
+                    scoreClasses(assessment.score),
+                  )}
+                >
+                  {scoreLabel}
+                </span>
+              </div>
+
+              <div className="mt-4 flex items-center gap-4">
+                <div className="relative h-[76px] w-[76px] shrink-0">
+                  <svg viewBox="0 0 80 80" className="h-full w-full -rotate-90">
+                    <circle cx="40" cy="40" r="32" fill="none" stroke="hsl(var(--border))" strokeWidth="7" />
+                    {requiredPercent > 0 ? (
+                      <circle
+                        cx="40"
+                        cy="40"
+                        r="32"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="7"
+                        strokeLinecap="round"
+                        strokeDasharray={`${(requiredPercent / 100) * 201.1} 201.1`}
+                        className={cn(
+                          'transition-all duration-500',
+                          assessment.score === 'incompatible'
+                            ? 'text-destructive'
+                            : assessment.score === 'warning'
+                              ? 'text-amber-500'
+                              : 'text-primary',
+                        )}
+                      />
+                    ) : null}
+                  </svg>
+                  <span className="absolute inset-0 flex flex-col items-center justify-center">
+                    <span className="text-lg font-extrabold leading-none tabular-nums">
+                      {requiredSelected}
+                      <span className="text-[11px] text-muted-foreground">/{REQUIRED_SLOTS.length}</span>
+                    </span>
+                    <span className="mt-1 text-[9px] font-semibold text-muted-foreground">{t('builder.required')}</span>
+                  </span>
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[10px] font-semibold text-muted-foreground">{t('builder.total')}</p>
+                  <p className="mt-0.5 text-lg font-extrabold tabular-nums">{formatPrice(assessment.totalEgp, lang)}</p>
+                  <p className="mt-1 text-[10px] text-muted-foreground">
+                    {selectedParts.length} / {BUILDER_SLOTS.length} {t('builder.summaryCount')}
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-4 grid grid-cols-5 gap-1.5">
+                {SLOT_ORDER.map((slot) => (
+                  <span
+                    key={slot}
+                    title={t(`builder.slot.${slot}`)}
+                    className={cn(
+                      'inline-flex h-7 items-center justify-center rounded-md border transition-colors',
+                      selection[slot]
+                        ? 'border-primary/40 bg-primary/15 text-primary'
+                        : 'border-border/60 bg-card/70 text-muted-foreground/40',
+                    )}
+                  >
+                    <CategoryIcon category={SLOT_META[slot].category} className="h-3.5 w-3.5" />
+                  </span>
+                ))}
+              </div>
+
+              <div className="mt-3 flex items-center justify-between border-t border-border/60 pt-2.5 text-[10px]">
+                <span className="text-muted-foreground">{t('builder.estimatedPower')}</span>
+                <span className="font-bold tabular-nums">
+                  {assessment.estimatedPower > 0 ? `${assessment.estimatedPower} W` : '—'}
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
