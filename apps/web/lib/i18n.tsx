@@ -1,14 +1,16 @@
 'use client';
 
-import { createContext, useContext, useState, type ReactNode } from 'react';
-import ar from './i18n/ar';
-import en from './i18n/en';
-import type { Dictionary } from './i18n/ar';
-
-export type Lang = 'ar' | 'en';
-export type { Dictionary };
-
-const dictionaries: Record<Lang, Dictionary> = { ar, en };
+import { createContext, useContext, useMemo, useState, useTransition, type ReactNode } from 'react';
+import { useRouter } from 'next/navigation';
+import {
+  DEFAULT_LANG,
+  LANG_COOKIE,
+  dictionaries,
+  dirFor,
+  resolveKey,
+  type Dictionary,
+  type Lang,
+} from './i18n/config';
 
 const LanguageContext = createContext<{
   lang: Lang;
@@ -16,38 +18,42 @@ const LanguageContext = createContext<{
   dir: 'rtl' | 'ltr';
   t: (key: string) => string;
 }>({
-  lang: 'ar',
+  lang: DEFAULT_LANG,
   setLang: () => undefined,
   dir: 'rtl',
   t: (key: string) => key,
 });
 
-function resolve(dict: Dictionary, key: string): string {
-  const parts = key.split('.');
-  let current: unknown = dict;
-  for (const part of parts) {
-    if (typeof current !== 'object' || current === null) return key;
-    current = (current as Record<string, unknown>)[part];
-  }
-  return typeof current === 'string' ? current : key;
-}
-
-export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>('ar');
+export function I18nProvider({ children, initialLang = DEFAULT_LANG }: { children: ReactNode; initialLang?: Lang }) {
+  const [lang, setLangState] = useState<Lang>(initialLang);
+  const [, startTransition] = useTransition();
+  const router = useRouter();
 
   const setLang = (next: Lang) => {
     setLangState(next);
-    if (typeof window !== 'undefined') {
-      window.localStorage.setItem('egyhardware-lang', next);
+    if (typeof document !== 'undefined') {
+      document.cookie = `${LANG_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
+      document.documentElement.lang = next;
+      document.documentElement.dir = dirFor(next);
+      try {
+        window.localStorage.setItem(LANG_COOKIE, next);
+      } catch {
+        // localStorage can be unavailable in private mode; the cookie still works.
+      }
     }
+    // Re-render server components (header, page copy, metadata) with the new cookie.
+    startTransition(() => router.refresh());
   };
 
-  const value = {
-    lang,
-    setLang,
-    dir: (lang === 'ar' ? 'rtl' : 'ltr') as 'rtl' | 'ltr',
-    t: (key: string) => resolve(dictionaries[lang], key),
-  };
+  const value = useMemo(
+    () => ({
+      lang,
+      setLang,
+      dir: dirFor(lang),
+      t: (key: string) => resolveKey(dictionaries[lang], key),
+    }),
+    [lang],
+  );
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
@@ -59,3 +65,5 @@ export function useI18nContext() {
 export function useI18n() {
   return useI18nContext();
 }
+
+export type { Dictionary, Lang };

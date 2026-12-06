@@ -1,46 +1,37 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { and, asc, desc, eq, gte, ilike, lte, sql, type SQL } from 'drizzle-orm';
-import { db, listings, sources } from '@egy/shared';
+import { parseSearchFilters } from '@/lib/market/params';
+import { searchListings } from '@/lib/market/repository';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET(request: NextRequest) {
   const sp = request.nextUrl.searchParams;
-  const q = sp.get('q')?.trim() ?? '';
-  const category = sp.get('category') ?? undefined;
-  const condition = sp.get('condition') ?? undefined;
-  const min = sp.get('min') ? Number(sp.get('min')) : undefined;
-  const max = sp.get('max') ? Number(sp.get('max')) : undefined;
-  const city = sp.get('city') ?? undefined;
-  const source = sp.get('source') ?? undefined;
-  const sort = sp.get('sort') ?? 'cheapest';
-  const page = Math.max(1, Number(sp.get('page') ?? '1'));
-  const pageSize = 20;
+  const filters = parseSearchFilters({
+    q: sp.get('q') ?? undefined,
+    category: sp.get('category') ?? undefined,
+    condition: sp.get('condition') ?? undefined,
+    source: sp.get('source') ?? undefined,
+    city: sp.get('city') ?? undefined,
+    availability: sp.get('availability') ?? undefined,
+    min: sp.get('min') ?? undefined,
+    max: sp.get('max') ?? undefined,
+    sort: sp.get('sort') ?? undefined,
+    page: sp.get('page') ?? undefined,
+  });
 
-  const conditions: SQL[] = [];
-  if (q) conditions.push(ilike(listings.title, `%${q}%`));
-  if (category) conditions.push(eq(listings.category ?? '', category));
-  if (condition) conditions.push(eq(listings.condition, condition));
-  if (min !== undefined) conditions.push(gte(listings.priceEgp, min));
-  if (max !== undefined) conditions.push(lte(listings.priceEgp, max));
-  if (city) conditions.push(eq(listings.city ?? '', city));
-  if (source) conditions.push(eq(sources.name, source));
+  const pageSizeParam = Number(sp.get('pageSize') ?? '20');
+  const result = searchListings({
+    ...filters,
+    pageSize: Number.isFinite(pageSizeParam) ? Math.min(48, Math.max(1, Math.floor(pageSizeParam))) : 20,
+  });
 
-  const where = conditions.length > 0 ? and(...conditions) : undefined;
-
-  const items = await db
-    .select({ listing: listings, source: sources })
-    .from(listings)
-    .leftJoin(sources, eq(listings.sourceId, sources.id))
-    .where(where)
-    .orderBy(sort === 'newest' ? desc(listings.firstSeen) : asc(listings.priceEgp))
-    .limit(pageSize)
-    .offset((page - 1) * pageSize);
-
-  const countRows = await db.select({ value: sql<number>`count(*)` }).from(listings).where(where);
-  const total = Number(countRows[0]?.value ?? 0);
-
-  const listingRows = items.map((row) => ({ ...row.listing, sourceName: row.source?.name ?? null }));
-
-  return NextResponse.json({ items: listingRows, total, page, pageSize });
+  return NextResponse.json({
+    items: result.listings,
+    total: result.total,
+    page: result.page,
+    pageSize: result.pageSize,
+    facets: result.facets,
+    lastUpdated: result.lastUpdated,
+    query: result.query,
+  });
 }

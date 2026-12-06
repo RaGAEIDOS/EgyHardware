@@ -1,67 +1,188 @@
 'use client';
 
-import { Badge } from '@/components/ui/badge';
+import Link from 'next/link';
+import { useState } from 'react';
 import { useI18n } from '@/lib/i18n';
-import { assessDeal } from '@/lib/deal';
 import { formatPrice, timeAgo } from '@/lib/format';
-import type { MockListing } from '@/lib/mock-data';
-import { mockListings } from '@/lib/mock-data';
+import { formatCity } from '@/lib/market/cities';
+import type { MarketListing } from '@/lib/market/types';
+import type { DealLabel } from '@/lib/deal';
+import { cn } from '@/lib/utils';
+import { CategoryIcon, ClockIcon, ExternalLinkIcon, MapPinIcon, TagIcon } from './icons';
 
 interface ListingCardProps {
-  listing: MockListing;
+  listing: MarketListing;
+  dealLabel?: DealLabel | null;
+  peerCount?: number;
+  productHref?: string | null;
 }
 
-export function ListingCard({ listing }: ListingCardProps) {
+const CONDITION_STYLES: Record<string, string> = {
+  new: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300',
+  used: 'border-sky-500/40 bg-sky-500/15 text-sky-700 dark:text-sky-300',
+  'open-box': 'border-violet-500/40 bg-violet-500/15 text-violet-700 dark:text-violet-300',
+};
+
+export function ListingCard({ listing, dealLabel = null, peerCount, productHref }: ListingCardProps) {
   const { t, lang } = useI18n();
+  const [imageFailed, setImageFailed] = useState(false);
+  const showImage = Boolean(listing.imageUrl) && !imageFailed;
+
   const conditionLabel =
     listing.condition === 'new'
-      ? t('results.condition.new')
+      ? t('conditions.new')
       : listing.condition === 'used'
-        ? t('results.condition.used')
-        : t('results.condition.openBox');
-  const href = listing.url;
+        ? t('conditions.used')
+        : t('conditions.openBox');
+  const sourceName = lang === 'ar' ? listing.sourceNameAr : listing.sourceName;
+  const city = formatCity(listing.city, lang);
+  const priceDrop =
+    listing.previousPriceEgp !== null && listing.previousPriceEgp !== undefined && listing.priceEgp !== null
+      ? listing.previousPriceEgp - listing.priceEgp
+      : 0;
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-xl border bg-card text-card-foreground shadow transition-shadow hover:shadow-md">
-      <a href={href} target="_blank" rel="noopener noreferrer" className="relative block aspect-video w-full bg-muted">
-        {listing.thumbnailUrl ? (
-          <img src={listing.thumbnailUrl} alt={listing.title} className="h-full w-full object-cover" />
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border/80 bg-card transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/5">
+      <a
+        href={listing.url}
+        target="_blank"
+        rel="noopener noreferrer nofollow"
+        className="relative block aspect-[4/3] overflow-hidden bg-muted"
+        aria-label={`${listing.title} — ${t('listing.viewOriginal')}`}
+      >
+        {showImage ? (
+          // External seller image: never rehosted, loaded lazily from the original source.
+          <img
+            src={listing.imageUrl as string}
+            alt={listing.title}
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            onError={() => setImageFailed(true)}
+            className="h-full w-full object-contain p-3 transition-transform duration-300 group-hover:scale-[1.03]"
+          />
         ) : (
-          <div className="flex h-full w-full items-center justify-center text-muted-foreground">🖥️</div>
+          <span className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-muted to-secondary text-muted-foreground">
+            <CategoryIcon category={listing.category} className="h-9 w-9 opacity-60" />
+            <span className="px-4 text-center text-[11px] font-medium opacity-70">{listing.category}</span>
+          </span>
         )}
+
+        <span className="absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-2.5">
+          <span
+            className={cn(
+              'inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-bold backdrop-blur',
+              CONDITION_STYLES[listing.condition] ?? 'border-border bg-background/80 text-foreground',
+            )}
+          >
+            {conditionLabel}
+          </span>
+          <span className="flex flex-col items-end gap-1">
+            {dealLabel === 'good-deal' ? (
+              <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2.5 py-0.5 text-[11px] font-bold text-primary-foreground shadow">
+                <TagIcon className="h-3 w-3" />
+                {t('listing.deal')}
+              </span>
+            ) : null}
+            {dealLabel === 'scam' ? (
+              <span className="inline-flex items-center gap-1 rounded-full bg-amber-500 px-2.5 py-0.5 text-[11px] font-bold text-amber-950 shadow">
+                {t('listing.scam')}
+              </span>
+            ) : null}
+            {listing.isNew ? (
+              <span className="inline-flex items-center rounded-full bg-background/85 px-2.5 py-0.5 text-[11px] font-semibold text-foreground backdrop-blur">
+                {t('listing.newArrival')}
+              </span>
+            ) : null}
+          </span>
+        </span>
+
+        {listing.availability === 'out-of-stock' ? (
+          <span className="absolute inset-0 flex items-center justify-center bg-background/55 backdrop-blur-[1px]">
+            <span className="rounded-full border border-border bg-background px-3 py-1 text-xs font-semibold text-muted-foreground">
+              {t('results.outOfStock')}
+            </span>
+          </span>
+        ) : null}
+
+        <span className="absolute bottom-2 start-2 inline-flex max-w-[calc(100%-1rem)] items-center gap-1 rounded-full bg-background/85 px-2.5 py-1 text-[11px] font-medium text-foreground backdrop-blur">
+          <span className="truncate">{sourceName}</span>
+        </span>
       </a>
-      <div className="flex flex-1 flex-col gap-2 p-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="outline">{listing.source}</Badge>
-          <Badge>{conditionLabel}</Badge>
-        </div>
-        {(() => {
-          const dealLabel = assessDeal(listing, mockListings);
-          if (dealLabel === 'good-deal') {
-            return <Badge variant="deal">{t('listing.deal')}</Badge>;
-          }
-          if (dealLabel === 'scam') {
-            return <Badge variant="scam">{t('listing.scam')}</Badge>;
-          }
-          return null;
-        })()}
-        <h3 className="text-base font-semibold leading-tight">
-          <a href={href} target="_blank" rel="noopener noreferrer" className="hover:underline">
+
+      <div className="flex flex-1 flex-col p-4">
+        <h3 className="line-clamp-2 min-h-[2.6rem] text-sm font-semibold leading-6 text-foreground">
+          <a href={listing.url} target="_blank" rel="noopener noreferrer nofollow" className="hover:text-primary">
             {listing.title}
           </a>
         </h3>
-        <div className="text-xl font-bold">{formatPrice(listing.priceEgp, lang)}</div>
-        <div className="text-sm text-muted-foreground">
-          {listing.city} · {timeAgo(listing.firstSeen, lang)}
+
+        <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
+          {city ? (
+            <span className="inline-flex items-center gap-1">
+              <MapPinIcon className="h-3 w-3" />
+              {city}
+            </span>
+          ) : null}
+          <span className="inline-flex items-center gap-1">
+            <ClockIcon className="h-3 w-3" />
+            {timeAgo(listing.lastChecked, lang)}
+          </span>
+          {peerCount && peerCount > 1 ? (
+            <span className="font-medium text-primary">
+              {peerCount} {t('listing.offers')}
+            </span>
+          ) : null}
         </div>
-        <a
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-auto inline-flex h-9 items-center text-sm font-medium text-primary underline-offset-4 hover:underline"
-        >
-          {t('listing.viewOriginal')}
-        </a>
+
+        <div className="mt-auto pt-3">
+          <div className="flex items-end justify-between gap-2">
+            <div>
+              <p className="text-xl font-extrabold tracking-tight text-foreground">
+                {listing.priceEgp !== null ? formatPrice(listing.priceEgp, lang) : t('listing.priceOnRequest')}
+              </p>
+              {priceDrop > 0 ? (
+                <p className="mt-0.5 flex items-center gap-1.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+                  <span className="line-through opacity-60">{formatPrice(listing.previousPriceEgp, lang)}</span>
+                  <span>↓ {formatPrice(priceDrop, lang)}</span>
+                </p>
+              ) : null}
+            </div>
+            <span
+              className={cn(
+                'mb-0.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold',
+                listing.availability === 'in-stock'
+                  ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
+                  : 'bg-muted text-muted-foreground',
+              )}
+            >
+              {listing.availability === 'in-stock'
+                ? t('results.inStock')
+                : listing.availability === 'out-of-stock'
+                  ? t('results.outOfStock')
+                  : t('listing.unknownAvailability')}
+            </span>
+          </div>
+
+          <div className="mt-3 flex items-stretch gap-2">
+            {productHref ? (
+              <Link
+                href={productHref}
+                className="inline-flex h-9 flex-1 items-center justify-center rounded-lg border border-border bg-background px-2 text-xs font-semibold text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+              >
+                {t('listing.viewProduct')}
+              </Link>
+            ) : null}
+            <a
+              href={listing.url}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg bg-primary px-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+            >
+              {t('listing.viewOriginal')}
+              <ExternalLinkIcon className="h-3.5 w-3.5" />
+            </a>
+          </div>
+        </div>
       </div>
     </article>
   );

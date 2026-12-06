@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server';
-import { db, listings, products } from '@egy/shared';
-import { eq } from 'drizzle-orm';
+import { getProductBySlug } from '@/lib/market/repository';
 
 export const dynamic = 'force-dynamic';
 
@@ -9,14 +8,9 @@ interface RouteContext {
 }
 
 export async function GET(_request: Request, context: RouteContext) {
-  const product = await db.select().from(products).where(eq(products.id, context.params.id)).limit(1);
-  if (product.length === 0) {
+  const product = getProductBySlug(context.params.id);
+  if (!product) {
     return NextResponse.json({ error: 'not_found' }, { status: 404 });
   }
-  const productListings = await db
-    .select({ listing: listings })
-    .from(listings)
-    .where(eq(listings.model ?? '', context.params.id))
-    .limit(50);
-  return NextResponse.json({ product: product[0], listings: productListings.map((row) => row.listing) });
+  return NextResponse.json({ product, listings: product.offers });
 }

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="EgyHardware">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#34d399"/>
+      <stop offset="0.55" stop-color="#10b981"/>
+      <stop offset="1" stop-color="#047857"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#071a16"/>
+  <rect x="24" y="24" width="464" height="464" rx="96" fill="url(#bg)"/>
+  <g fill="none" stroke="#052e2b" stroke-width="18" stroke-linecap="round">
+    <path d="M96 176h48M96 256h48M96 336h48M368 176h48M368 256h48M368 336h48"/>
+    <path d="M176 96v48M256 96v48M336 96v48M176 368v48M256 368v48M336 368v48"/>
+  </g>
+  <rect x="144" y="144" width="224" height="224" rx="44" fill="#ecfdf5"/>
+  <path d="M226 214h76v18h-56v21h46v18h-46v21h56v18h-76z" fill="#065f46"/>
+</svg>

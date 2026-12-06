@@ -1,0 +1,53 @@
+name: Refresh EgyHardware catalog
+
+on:
+  schedule:
+    # Every 6 hours (00:00, 06:00, 12:00, 18:00 UTC).
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalog-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Rebuild catalog from public feeds
+        env:
+          # Optional: Google Programmable Search adds discovery results.
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          GOOGLE_CSE_ID: ${{ secrets.GOOGLE_CSE_ID }}
+        run: npm run catalog
+
+      - name: Verify catalog types
+        run: npm run typecheck
+
+      - name: Commit refreshed catalog
+        run: |
+          if git diff --quiet -- apps/web/lib/market/catalog.json; then
+            echo "Catalog unchanged; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apps/web/lib/market/catalog.json
+          git commit -m "chore(catalog): refresh market snapshot"
+          git push
