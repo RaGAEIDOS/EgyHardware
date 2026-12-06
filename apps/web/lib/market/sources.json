@@ -659,5 +659,35 @@
     "searchTemplate": "https://www.google.com/search?q={q}%20%D9%85%D8%B5%D8%B1%20%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84%20EGP",
     "noteAr": "طبقة الاكتشاف: جوجل يجد صفحات ومتاجر إضافية، ثم نتحقق من الروابط ونعرضها.",
     "noteEn": "Discovery layer: Google finds extra stores/pages, then we verify links and show them."
+  },
+  {
+    "id": "gc-hardware",
+    "name": "GC Hardware",
+    "nameAr": "جي سي هاردوير",
+    "domain": "gc-hardware.net",
+    "homepage": "https://gc-hardware.net",
+    "type": "store",
+    "condition": "mixed",
+    "access": "deep-link",
+    "group": "retail",
+    "priority": 57,
+    "searchTemplate": "https://gc-hardware.net/?s={q}",
+    "noteAr": "متجر إلكترونيات للقطع والهاردوير. نرسل الزائر لصفحة البحث المباشرة ولا نسحب بيانات آلية.",
+    "noteEn": "Electronics store for PC parts and hardware. Visitors go to the official search page without automated scraping."
+  },
+  {
+    "id": "fb-madina-computer",
+    "name": "Madinah Computer",
+    "nameAr": "المدهينة للكمبيوتر",
+    "domain": null,
+    "homepage": "https://www.facebook.com/p/%D8%A7%D9%84%D9%85%D8%AE%D9%8A%D9%86%D9%87-%D9%84%D9%84%D9%83%D9%85%D8%A8%D9%8A%D8%AA%D8%B1-100064152340362/",
+    "type": "social",
+    "condition": "used",
+    "access": "deep-link",
+    "group": "social",
+    "priority": 46,
+    "searchTemplate": "https://www.facebook.com/search/top?q={q}",
+    "noteAr": "صفحة فيسبوك لمتجر كمبيوتر (المدهينة). نوجّه الزائر للبحث المباشر ولا نسحب بيانات من فيسبوك.",
+    "noteEn": "Facebook page for a computer store (Madinah). Visitors get a direct search link; no Facebook scraping."
   }
 ]
