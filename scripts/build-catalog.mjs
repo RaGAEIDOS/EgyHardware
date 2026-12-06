@@ -1005,6 +1005,15 @@ async function main() {
   const previousUrls = new Set((previous.listings ?? []).map((listing) => listing.url));
   const currentUrls = new Set(listings.map((listing) => listing.url));
   const removedThisRun = [...previousUrls].filter((url) => !currentUrls.has(url)).length;
+
+  // Never let a transient network failure wipe a healthy catalog. The workflow
+  // fails instead, and the previously committed snapshot stays live.
+  const previousTotal = (previous.listings ?? []).length;
+  if (listings.length < 25 || (previousTotal >= 100 && listings.length < previousTotal * 0.5)) {
+    throw new Error(
+      `Refusing to write a collapsed catalog: ${listings.length} listings (previous snapshot had ${previousTotal}).`,
+    );
+  }
   const priceChanges = listings.filter((listing) => listing.previousPriceEgp !== null && listing.previousPriceEgp !== undefined).length;
   const newThisRun = listings.filter((listing) => listing.isNew).length;
 
