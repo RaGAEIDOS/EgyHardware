@@ -23,6 +23,7 @@ EgyHardware يجمع إعلانات قطع الكمبيوتر من متاجر و
 - **دليل 45 مصدراً مصرياً** مع حالة التغطية وروابط البحث المباشرة.
 - **عربي أولاً (RTL)** مع تبديل إنجليزي، وضع داكن، وتصميم يبدأ من الموبايل.
 - **تحديث كتالوج تلقائي كل 6 ساعات** عبر GitHub Actions.
+- **عداد زائرين الآن**: عدّاد مباشر للجلسات النشطة في المتصفح، يحدّث كل 30 ثانية.
 
 ### كيف يعمل
 
@@ -138,6 +139,7 @@ EgyHardware unifies PC hardware listings from Egyptian stores and classifieds in
 - **45-source Egyptian directory** with coverage state and direct search links.
 - **Arabic-first RTL** with an English toggle, dark mode and mobile-first layout.
 - **Automatic catalog refresh every 6 hours** through GitHub Actions.
+- **Live visitors now**: real-time badge for active sessions (random browser id, heartbeat every 30 seconds).
 
 ### How it works
 

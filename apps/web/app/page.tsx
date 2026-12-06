@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { CategoryGrid } from '@/components/category-grid';
 import { Disclaimer } from '@/components/disclaimer';
+import { LiveVisitors } from '@/components/live-visitors';
 import { ListingGrid } from '@/components/listing-grid';
 import { ProductCard } from '@/components/product-card';
 import { SearchBar } from '@/components/search-bar';
@@ -55,13 +56,16 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-brand-glow" />
         <div className="absolute inset-0 bg-grid opacity-40 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black,transparent)]" />
         <div className="container-page relative pb-10 pt-12 text-center sm:pb-14 sm:pt-16">
-          <span className="chip mx-auto border-primary/30 bg-primary/10 text-primary">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-70" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <span className="chip border-primary/30 bg-primary/10 text-primary">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-70" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
+              </span>
+              {dict.home.kicker}
             </span>
-            {dict.home.kicker}
-          </span>
+            <LiveVisitors />
+          </div>
 
           <h1 className="mx-auto mt-5 max-w-4xl text-balance text-3xl font-extrabold leading-[1.25] tracking-tight sm:text-5xl lg:text-[3.4rem]">
             {dict.home.title}

@@ -23,6 +23,10 @@ const en = {
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
   },
+  presence: {
+    online: 'online now',
+    hint: 'Active sessions in the last two minutes',
+  },
   home: {
     kicker: 'New + used · Prices in Egyptian pounds',
     title: 'Every PC part in Egypt, in one search',

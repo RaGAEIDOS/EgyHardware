@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useI18n } from '@/lib/i18n';
 import { SearchBar } from './search-bar';
+import { LiveVisitors } from './live-visitors';
 import { ThemeToggle } from './theme-provider';
 import {
   CloseIcon,
@@ -72,6 +73,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="ms-auto flex items-center gap-1.5">
+          <LiveVisitors className="hidden xl:inline-flex" />
           <div className="hidden w-56 md:block xl:w-64">
             <SearchBar compact placeholder={t('header.searchAria')} />
           </div>

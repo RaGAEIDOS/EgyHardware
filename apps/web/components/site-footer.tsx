@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Dictionary, Lang } from '@/lib/i18n/config';
 import { getCatalogMeta } from '@/lib/market/repository';
 import { CATEGORY_LABELS } from '@/lib/categories';
+import { LiveVisitors } from './live-visitors';
 import { LogoIcon } from './icons';
 
 const FOOTER_CATEGORIES = ['CPU', 'GPU', 'RAM', 'Motherboard', 'Laptop', 'Monitor'] as const;
@@ -92,6 +93,12 @@ export function SiteFooter({ dict, lang }: { dict: Dictionary; lang: Lang }) {
               <div>
                 <dt className="text-muted-foreground">{dict.home.stats.updated}</dt>
                 <dd className="mt-0.5 text-xs text-foreground/80">{updated}</dd>
+              </div>
+              <div>
+                <dt className="text-muted-foreground">{dict.presence.online}</dt>
+                <dd className="mt-0.5 text-xl font-bold tabular-nums">
+                  <LiveVisitors variant="bare" />
+                </dd>
               </div>
             </dl>
           </div>

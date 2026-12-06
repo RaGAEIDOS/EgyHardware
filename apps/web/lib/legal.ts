@@ -31,6 +31,10 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
         ar: 'نستخدم ملف تعريف ارتباط واحد لحفظ اللغة المختارة (العربية أو الإنجليزية)، ونستخدم التخزين المحلي في متصفحك لحفظ الوضع الداكن والتجميعات التي تحفظها في استوديو التجميع. هذه البيانات تبقى على جهازك ولا نستخدمها للإعلانات.',
         en: 'We use one cookie to remember your chosen language (Arabic or English), and browser local storage for the dark-mode preference and any builds you save in the build studio. This data stays on your device and is not used for advertising.',
       },
+      {
+        ar: 'لإظهار عدد الزوار الذين يشاهدون الموقع الآن نستخدم معرّف عشوائي يولّده المتصفح ويُحفظ في التخزين المحلي، ونحدّث آخر ظهور كل جلسة كل 30 ثانية. نحتفظ فقط بآخر تحديث لكل جلسة ولا نخزّن عنوان IP أو بيانات شخصية مع بيانات التتبع.',
+        en: 'To show how many visitors are online we use a random browser-generated identifier kept in local storage and update the last heartbeat roughly every 30 seconds. We only keep the latest heartbeat per session and do not store IP addresses or personal data along with these counts.',
+      },
     ],
   },
   {
