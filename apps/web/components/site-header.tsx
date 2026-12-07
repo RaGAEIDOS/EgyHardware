@@ -42,6 +42,10 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/70 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/65">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-primary/45 to-transparent"
+      />
       <div className="container-page flex h-16 items-center gap-3">
         <Link href="/" className="group flex min-w-0 items-center gap-2.5">
           <span className="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-emerald-400 text-primary-foreground shadow-lg shadow-primary/25">
@@ -55,15 +59,15 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="mx-auto hidden items-center gap-0.5 lg:flex" aria-label={t('header.menu')}>
+        <nav className="mx-auto hidden items-center gap-1 lg:flex" aria-label={t('header.menu')}>
           {NAV_ITEMS.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               className={cn(
-                'rounded-full px-3.5 py-2 text-sm font-medium transition-colors',
+                'rounded-full px-3.5 py-2 text-sm font-medium transition-all duration-200',
                 isActive(item.href)
-                  ? 'bg-accent text-accent-foreground'
+                  ? 'bg-primary/10 text-primary ring-1 ring-inset ring-primary/25'
                   : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground',
               )}
             >
@@ -117,8 +121,10 @@ export function SiteHeader() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    'rounded-xl px-3 py-2.5 text-sm font-medium transition-colors',
-                    isActive(item.href) ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:bg-muted',
+                    'rounded-xl px-3 py-2.5 text-sm font-medium transition-all',
+                    isActive(item.href)
+                      ? 'bg-primary/10 text-primary ring-1 ring-inset ring-primary/25'
+                      : 'text-muted-foreground hover:bg-muted',
                   )}
                 >
                   {t(item.key)}

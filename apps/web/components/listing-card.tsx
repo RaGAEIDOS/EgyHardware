@@ -44,7 +44,7 @@ export function ListingCard({ listing, dealLabel = null, peerCount, productHref 
       : 0;
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border/80 bg-card transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/5">
+    <article className="card-rise group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border/80 bg-card transition-all duration-200 hover:-translate-y-1 hover:border-primary/45 hover:shadow-2xl hover:shadow-primary/10">
       <a
         href={listing.url}
         target="_blank"
@@ -61,7 +61,7 @@ export function ListingCard({ listing, dealLabel = null, peerCount, productHref 
             referrerPolicy="no-referrer"
             draggable={false}
             onError={() => setImageFailed(true)}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
           />
         ) : (
           <span className="flex h-full w-full flex-col items-center justify-center gap-2 text-slate-500">
@@ -71,6 +71,11 @@ export function ListingCard({ listing, dealLabel = null, peerCount, productHref 
             <span className="px-4 text-center text-[11px] font-bold text-slate-500">{categoryLabel}</span>
           </span>
         )}
+
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-primary/0 via-primary/12 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        />
 
         <span className="absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-2.5">
           <span
@@ -142,7 +147,7 @@ export function ListingCard({ listing, dealLabel = null, peerCount, productHref 
         <div className="mt-auto pt-3">
           <div className="flex items-end justify-between gap-2">
             <div>
-              <p className="text-xl font-extrabold tracking-tight text-foreground">
+              <p className="text-[1.35rem] font-extrabold tracking-tight tabular-nums text-foreground">
                 {listing.priceEgp !== null ? formatPrice(listing.priceEgp, lang) : t('listing.priceOnRequest')}
               </p>
               {priceDrop > 0 ? (
@@ -172,7 +177,7 @@ export function ListingCard({ listing, dealLabel = null, peerCount, productHref 
             {productHref ? (
               <Link
                 href={productHref}
-                className="inline-flex h-9 flex-1 items-center justify-center rounded-lg border border-border bg-background px-2 text-xs font-semibold text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                className="btn-ghost h-9 flex-1 rounded-lg px-2 text-xs"
               >
                 {t('listing.viewProduct')}
               </Link>
@@ -181,7 +186,7 @@ export function ListingCard({ listing, dealLabel = null, peerCount, productHref 
               href={listing.url}
               target="_blank"
               rel="noopener noreferrer nofollow"
-              className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg bg-primary px-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+              className="btn-brand h-9 flex-1 rounded-lg px-2 text-xs"
             >
               {t('listing.viewOriginal')}
               <ExternalLinkIcon className="h-3.5 w-3.5" />

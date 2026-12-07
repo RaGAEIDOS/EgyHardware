@@ -36,7 +36,7 @@ export function LiveVisitors({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300',
+        'inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-gradient-to-r from-emerald-500/20 to-teal-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 shadow-sm shadow-emerald-500/10 transition-colors hover:border-emerald-500/50 dark:text-emerald-300',
         className,
       )}
       title={t('presence.hint')}

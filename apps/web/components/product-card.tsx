@@ -10,7 +10,7 @@ export function ProductCard({ product, dict, lang }: { product: ProductGroupSumm
   return (
     <Link
       href={`/products/${product.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border/80 bg-card transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5"
+      className="card-rise group flex h-full flex-col overflow-hidden rounded-2xl border border-border/80 bg-card transition-all duration-200 hover:-translate-y-1 hover:border-primary/45 hover:shadow-2xl hover:shadow-primary/10"
     >
       <div className="product-stage relative flex h-40 items-center justify-center overflow-hidden border-b border-border/60">
         <ExternalImage
@@ -19,7 +19,11 @@ export function ProductCard({ product, dict, lang }: { product: ProductGroupSumm
           className="h-full w-full object-contain p-3 transition-transform duration-500 group-hover:scale-105"
           fallback={<CategoryIcon category={product.category} className="h-10 w-10 text-slate-400/70" />}
         />
-        <span className="absolute start-2.5 top-2.5 rounded-full bg-white/85 px-2.5 py-0.5 text-[10px] font-bold text-slate-600 shadow-sm ring-1 ring-black/5 backdrop-blur">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-primary/0 via-primary/12 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        />
+        <span className="absolute start-2.5 top-2.5 rounded-full border border-black/5 bg-white/85 px-2.5 py-0.5 text-[10px] font-bold text-slate-600 shadow-sm backdrop-blur">
           {lang === 'ar' ? CATEGORY_LABELS[product.category]?.ar : CATEGORY_LABELS[product.category]?.en}
         </span>
       </div>
@@ -27,7 +31,7 @@ export function ProductCard({ product, dict, lang }: { product: ProductGroupSumm
         <h3 className="line-clamp-2 min-h-[2.5rem] text-sm font-bold leading-5 text-foreground group-hover:text-primary">
           {product.name}
         </h3>
-        <p className="mt-2 text-lg font-extrabold text-foreground">
+        <p className="text-gradient-brand mt-2 text-lg font-extrabold tabular-nums tracking-tight">
           {formatPrice(product.minPriceEgp, lang)}
           <span className="ms-1 text-[11px] font-medium text-muted-foreground">/ {dict.product.lowest}</span>
         </p>
@@ -43,7 +47,7 @@ export function ProductCard({ product, dict, lang }: { product: ProductGroupSumm
             </span>
           ) : null}
         </div>
-        <div className="mt-auto flex items-center justify-between pt-3 text-[11px] text-muted-foreground">
+        <div className="mt-auto flex items-center justify-between gap-2 border-t border-border/60 pt-3 text-[11px] text-muted-foreground">
           <span className="font-semibold text-primary">
             {product.offers} {dict.product.offers}
           </span>

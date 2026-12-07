@@ -54,9 +54,10 @@ export default function HomePage() {
     <>
       <section className="relative overflow-hidden border-b border-border/70">
         <div className="absolute inset-0 bg-brand-glow" />
+        <div className="aurora absolute inset-0 opacity-90" aria-hidden="true" />
         <div className="absolute inset-0 bg-grid opacity-40 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black,transparent)]" />
         <div className="container-page relative pb-10 pt-12 text-center sm:pb-14 sm:pt-16">
-          <div className="flex flex-wrap items-center justify-center gap-2">
+          <div className="fade-up flex flex-wrap items-center justify-center gap-2">
             <span className="chip border-primary/30 bg-primary/10 text-primary">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-70" />
@@ -67,31 +68,37 @@ export default function HomePage() {
             <LiveVisitors />
           </div>
 
-          <h1 className="mx-auto mt-5 max-w-4xl text-balance text-3xl font-extrabold leading-[1.25] tracking-tight sm:text-5xl lg:text-[3.4rem]">
+          <h1
+            className="fade-up text-gradient-brand mx-auto mt-5 max-w-4xl text-balance text-3xl font-extrabold leading-[1.25] tracking-tight sm:text-5xl lg:text-[3.4rem]"
+            style={{ animationDelay: '60ms' }}
+          >
             {dict.home.title}
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-pretty text-sm leading-7 text-muted-foreground sm:text-base">
+          <p
+            className="fade-up mx-auto mt-4 max-w-2xl text-pretty text-sm leading-7 text-muted-foreground sm:text-base"
+            style={{ animationDelay: '120ms' }}
+          >
             {dict.home.subtitle}
           </p>
 
-          <div className="mx-auto mt-7 max-w-3xl">
-            <SearchBar placeholder={dict.home.searchPlaceholder} buttonLabel={dict.home.searchButton} className="shadow-xl shadow-primary/5" />
+          <div className="fade-up mx-auto mt-7 max-w-3xl" style={{ animationDelay: '180ms' }}>
+            <SearchBar placeholder={dict.home.searchPlaceholder} buttonLabel={dict.home.searchButton} className="shadow-2xl shadow-primary/15" />
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+          <div className="fade-up mt-4 flex flex-wrap items-center justify-center gap-2" style={{ animationDelay: '240ms' }}>
             <span className="text-[11px] font-semibold text-muted-foreground">{dict.home.popular}:</span>
             {dict.home.popularQueries.map((query) => (
               <Link
                 key={query}
                 href={`/results?q=${encodeURIComponent(query)}`}
-                className="rounded-full border border-border/80 bg-background/70 px-3 py-1 text-[11px] font-medium text-muted-foreground backdrop-blur transition-colors hover:border-primary/40 hover:text-primary"
+                className="rounded-full border border-border/80 bg-background/70 px-3 py-1 text-[11px] font-medium text-muted-foreground backdrop-blur transition-colors hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
               >
                 {query}
               </Link>
             ))}
           </div>
 
-          <div className="mx-auto mt-9 max-w-5xl">
+          <div className="fade-up mx-auto mt-9 max-w-5xl" style={{ animationDelay: '300ms' }}>
             <StatsStrip stats={stats} dict={dict} lang={lang} />
           </div>
         </div>
@@ -160,15 +167,12 @@ export default function HomePage() {
                   { label: dict.builder.checks.ram, value: 'DDR4 / DDR5' },
                   { label: dict.builder.checks.psu, value: '450W – 1000W' },
                 ].map((row) => (
-                  <div key={row.label} className="flex items-center justify-between gap-3 rounded-lg bg-card/80 px-3 py-2 text-xs">
+                  <div key={row.label} className="flex items-center justify-between gap-3 rounded-lg bg-card/80 px-3 py-2.5 text-xs shadow-sm">
                     <span className="text-muted-foreground">{row.label}</span>
-                    <span className="font-semibold">{row.value}</span>
+                    <span className="font-bold tabular-nums">{row.value}</span>
                   </div>
                 ))}
-                <Link
-                  href="/builder"
-                  className="mt-1 inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-primary text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90"
-                >
+                <Link href="/builder" className="btn-brand mt-1 h-11 w-full text-sm">
                   {dict.home.builderCta}
                   <ChevronLeftIcon className="h-4 w-4 rtl:rotate-180" />
                 </Link>
@@ -203,11 +207,11 @@ export default function HomePage() {
                 <Link
                   key={group}
                   href="/sources"
-                  className="group surface p-4 transition-colors hover:border-primary/40"
+                  className="card-rise group surface p-4 transition-all hover:-translate-y-1 hover:border-primary/45 hover:shadow-xl hover:shadow-primary/10"
                 >
                   <div className="flex items-center justify-between">
                     <h3 className="text-sm font-bold">{SOURCE_GROUP_LABELS[group][lang]}</h3>
-                    <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-bold text-muted-foreground">
+                    <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold tabular-nums text-primary">
                       {groups[group].length}
                     </span>
                   </div>
@@ -235,8 +239,8 @@ export default function HomePage() {
           <SectionHeading title={dict.home.howTitle} icon={<LogoIcon className="h-5 w-5 text-primary" />} />
           <div className="grid gap-3 sm:grid-cols-3">
             {dict.home.howSteps.map((step, index) => (
-              <div key={step.title} className="surface relative overflow-hidden p-5">
-                <span className="absolute -end-1 -top-3 text-6xl font-extrabold text-primary/10">{index + 1}</span>
+              <div key={step.title} className="card-rise surface relative overflow-hidden p-5 transition-all hover:-translate-y-1 hover:border-primary/40">
+                <span className="text-gradient-brand absolute -end-1 -top-3 text-6xl font-extrabold opacity-90">{index + 1}</span>
                 <h3 className="text-sm font-bold">{step.title}</h3>
                 <p className="mt-2 text-xs leading-6 text-muted-foreground">{step.body}</p>
               </div>

@@ -31,7 +31,11 @@ export function SiteFooter({ dict, lang }: { dict: Dictionary; lang: Lang }) {
   ];
 
   return (
-    <footer className="mt-20 border-t border-border/70 bg-card/40">
+    <footer className="relative mt-20 border-t border-border/70 bg-card/40">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent"
+      />
       <div className="container-page py-12">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.2fr]">
           <div>
@@ -55,10 +59,12 @@ export function SiteFooter({ dict, lang }: { dict: Dictionary; lang: Lang }) {
 
           <div>
             <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{dict.footer.explore}</h2>
+            <span aria-hidden="true" className="mt-2 block h-px w-10 bg-gradient-to-r from-primary to-transparent" />
             <ul className="mt-4 space-y-2.5 text-sm">
               {explore.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="link-muted">
+                  <Link href={item.href} className="link-muted inline-flex items-center gap-1.5 transition-colors hover:text-primary">
+                    <span aria-hidden="true" className="h-1 w-1 rounded-full bg-primary/70" />
                     {item.label}
                   </Link>
                 </li>
@@ -68,6 +74,7 @@ export function SiteFooter({ dict, lang }: { dict: Dictionary; lang: Lang }) {
 
           <div>
             <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{dict.footer.categories}</h2>
+            <span aria-hidden="true" className="mt-2 block h-px w-10 bg-gradient-to-r from-primary to-transparent" />
             <ul className="mt-4 space-y-2.5 text-sm">
               {FOOTER_CATEGORIES.map((category) => (
                 <li key={category}>
@@ -81,10 +88,11 @@ export function SiteFooter({ dict, lang }: { dict: Dictionary; lang: Lang }) {
 
           <div>
             <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{dict.footer.data}</h2>
+            <span aria-hidden="true" className="mt-2 block h-px w-10 bg-gradient-to-r from-primary to-transparent" />
             <dl className="mt-4 space-y-3 text-sm">
               <div>
                 <dt className="text-muted-foreground">{dict.home.stats.listings}</dt>
-                <dd className="mt-0.5 text-xl font-bold tabular-nums">{meta.total.toLocaleString('en-US')}</dd>
+                <dd className="text-gradient-brand mt-0.5 text-xl font-extrabold tabular-nums">{meta.total.toLocaleString('en-US')}</dd>
               </div>
               <div>
                 <dt className="text-muted-foreground">{dict.results.sourcesCount}</dt>
