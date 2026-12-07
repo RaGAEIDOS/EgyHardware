@@ -177,17 +177,18 @@ function detectCondition(title, fallback = 'new') {
 const CATEGORY_RULES = [
   // Accessories and non-PC items must be caught before the component rules.
   { category: 'Peripherals', pattern: /keyboard|mouse|headset|headphone|gamepad|controller|webcam|microphone|power\s*strip|extension\s*(?:cord|socket)|surge|\bups\b|adapter|charger|cable|كابل|وصله|مشترك|كيبورد|ماوس|فاره|سماعه|هيدست|دراع|laptop\s*(?:stand|bag|sleeve|cooling\s*pad)|حامل\s*لابتوب|شنطة\s*لابتوب|حقيبة\s*لابتوب/i },
-  { category: 'Prebuilt PC', pattern: /prebuilt|pre[-\s]?built|تجميعه|تجميعة|كمبيوتر\s*كامل|gaming\s*pc|desktop\s*pc|tower\s*pc|mini\s*pc|all\s*in\s*one|ready\s*pc|pc\s*bundle|workstation(?!\s*laptop)|كمبيوتر\s*جيمنج|جهاز\s*كمبيوتر|\bباندل\b|\bbundle\b|كيسة.*(?:core|ryzen|رام|ram)|(?:hp|dell|lenovo)\s*aio|aio\s*(?:pc|computer|desktop)/i },
-  { category: 'Laptop', pattern: /\blaptop\b|\bnotebook\b|macbook|thinkpad|ideapad|elitebook|probook|latitude|victus|legion|pavilion|aspire|vivobook|zenbook|surface\s*laptop|omnibook|inspiron|expertbook|travelmate|precision\s*\d|zbook|raider|ge66|ge76|katana|لابتوب|لاب\s*توب|\b(?:t420|t430|t440|t450|t460|t470|t480|t490|t580|x1\s*carbon|6470b|6570b|650\s*g1|7490|5480|e5470|840\s*g\d|850\s*g\d|[3-9]\d{2}\s?g\d)\b|core\s*i[3579].*(?:رام|ram).*(?:hdd|ssd|هارد)/i },
+  { category: 'Prebuilt PC', pattern: /prebuilt|pre[-\s]?built|تجميعه|تجميعة|كمبيوتر\s*كامل|gaming\s*pc|desktop\s*pc|tower\s*pc|mini\s*pc|all\s*in\s*one|ready\s*pc|pc\s*bundle|workstation(?!\s*laptop)|كمبيوتر\s*جيمنج|جهاز\s*كمبيوتر|\bباندل\b|\bbundle\b|كيسة.*(?:core|ryzen|رام|ram)|(?:hp|dell|lenovo)\s*aio|aio\s*(?:pc|computer|desktop)|prodesk|elitedesk|optiplex|thinkcentre|veriton|ديسك\s*توب|كمبيوتر\s*مكتبي|جهاز\s*تجميع|تجميع\s*(?:core|ryzen|كمبيوتر)/i },
+  { category: 'Laptop', pattern: /\blaptop\b|\bnotebook\b|macbook|thinkpad|ideapad|elitebook|probook|latitude|victus|legion|pavilion|aspire|vivobook|zenbook|surface\s*laptop|omnibook|inspiron|expertbook|travelmate|precision\s*\d|zbook|raider|ge66|ge76|katana|لابتوب|لاب\s*توب|hp\s*8[0-9]{3}[wp]|\b(?:t420|t430|t440|t450|t460|t470|t480|t490|t580|x1\s*carbon|6470b|6570b|650\s*g1|7490|5480|e5470|840\s*g\d|850\s*g\d|[3-9]\d{2}\s?g\d)\b|core\s*i[3579].*(?:رام|ram).*(?:hdd|ssd|هارد)/i },
   { category: 'GPU', pattern: /\bgpu\b|graphics?\s*card|\bvga\b|geforce|\brtx\b|\bgtx\b|\brx\s?\d{3,4}\b|quadro|radeon|كارت\s*شاشه|كرت\s*شاشه|كروت\s*شاشه|كارت\s*جرافيك|كرت\s*جرافيك/i },
+  { category: 'Cooling', pattern: /cpu[\s-]*(?:air[\s-]*)?cooler|air\s*cooler|liquid\s*cool|\baio\b|heatsink|thermal\s*(?:paste|grease|compound)|cpu\s*fan|cpu\s*bracket|anti[-\s]*bending/i },
   { category: 'CPU', pattern: /\bcpu\b|processor|ryzen|threadripper|\bepyc\b|core\s*i[3579]|core\s*ultra|pentium|celeron|xeon|athlon|معالج|بروسيسور/i },
   { category: 'Motherboard', pattern: /motherboard|mainboard|\bmobo\b|\b(?:a320|a520|a620|b450|b550|b650e?|b760|b660|b560|b460|h410|h510|h610|h770|z690|z790|x470|x570|x670e?|x870e?|trx40|wrx80)[a-z]?\b|ماذربورد|لوحه\s*ام/i },
   { category: 'RAM', pattern: /\bram\b|memory|ddr[345]|رام|ذاكره\s*عشوائيه|ذاكرة\s*عشوائية/i },
   { category: 'SSD', pattern: /\bssd\b|nvme|m\.2|solid\s*state|هارد\s*ssd/i },
   { category: 'HDD', pattern: /\bhdd\b|hard\s*drive|hard\s*disk|هارد\s*ديسك|ديسك\s*صلب/i },
-  { category: 'PSU', pattern: /\bpsu\b|power\s*supply|80\s*plus|80\+|باور\s*سبلاي|مزود\s*طاقه|واط|\b\d{3,4}\s*w\b/i },
   { category: 'Cooling', pattern: /case\s*fans?|(?:\d{2,3}\s*mm).{0,24}\bfans?\b|\bfans?\b.{0,24}\d{2,3}\s*mm/i },
   { category: 'Case', pattern: /\bcase\b|chassis|mid\s*tower|full\s*tower|صندوق|كيسه/i },
+  { category: 'PSU', pattern: /\bpsu\b|power\s*supply|80\s*plus|80\+|باور\s*سبلاي|مزود\s*طاقه|واط|\b\d{3,4}\s*w\b/i },
   { category: 'Cooling', pattern: /cooler|cooling|\baio\b|liquid\s*cool|air\s*cool|heatsink|fan\s*kit|\bblade\b|مبرد|مروحه|تبريد/i },
   { category: 'Monitor', pattern: /monitor|\bdisplay\b|\bscreen\b|شاشه|مونيتور|بوصه/i },
 ];
@@ -588,6 +589,85 @@ async function crawlShopify(feed) {
   });
 }
 
+function stripTags(input) {
+  return decodeHtml(String(input ?? '').replace(/<[^>]*>/g, ' '))
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function parseOpenCartCards(html) {
+  const chunks = html.split(/<div\s+class="product-layout[^"]*"[^>]*data-product-id="/i).slice(1);
+  const cards = [];
+  for (const chunk of chunks) {
+    const name = chunk.match(/<div\s+class="name"><a\s+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/i);
+    if (!name) continue;
+    const priceBlock =
+      chunk.match(/<span\s+class="price-(?:new|normal)">([\s\S]*?)<\/span>/i) ??
+      chunk.match(/<div\s+class="price">([\s\S]*?)<\/div>/i);
+    const image = chunk.match(/<img\s+src="([^"]+)"/i);
+    const brand = chunk.match(/<span\s+class="stat-1">[\s\S]*?<a\s+href="[^"]*">([\s\S]*?)<\/a>/i);
+    cards.push({
+      title: stripTags(name[2]),
+      url: name[1],
+      priceEgp: parsePrice(stripTags(priceBlock?.[1] ?? '')),
+      imageUrl: image?.[1] ?? null,
+      brand: brand ? stripTags(brand[1]) : null,
+      availability: /out\s*of\s*stock|sold\s*out/i.test(chunk) ? 'out-of-stock' : 'in-stock',
+    });
+  }
+  return cards;
+}
+
+async function crawlOpenCart(feed) {
+  const out = [];
+  const seen = new Set();
+  for (const page of feed.pages) {
+    for (let pageNo = 1; pageNo <= (feed.pagesPerCategory ?? 3); pageNo += 1) {
+      const url = new URL(page.url);
+      url.searchParams.set('limit', '100');
+      if (pageNo > 1) url.searchParams.set('page', String(pageNo));
+      let html;
+      try {
+        html = await fetchText(url.toString(), { timeout: 30000, retries: 1 });
+      } catch (error) {
+        feed.errors.push(`${url}: ${error.message}`);
+        break;
+      }
+      const cards = parseOpenCartCards(html);
+      let added = 0;
+      for (const card of cards) {
+        let productUrl = card.url;
+        let productKey = productUrl;
+        try {
+          const parsed = new URL(productUrl);
+          const slug = parsed.pathname.split('/').filter(Boolean).pop();
+          if (slug && !/^index\.php$/i.test(slug)) {
+            productKey = slug.toLowerCase();
+            productUrl = new URL(`/${slug}`, parsed.origin).toString();
+          }
+        } catch {
+          // Keep the original URL when parsing fails.
+        }
+        if (seen.has(productKey)) continue;
+        seen.add(productKey);
+        added += 1;
+        out.push({
+          ...card,
+          url: productUrl,
+          sourceId: feed.sourceId,
+          city: feed.defaultCity ?? null,
+          storeCategories: page.category ? [page.category] : [],
+          condition: detectCondition(card.title, feed.defaultCondition),
+          defaultCondition: feed.defaultCondition,
+        });
+      }
+      if (added === 0 || cards.length < 100) break;
+      await new Promise((resolve) => setTimeout(resolve, 300));
+    }
+  }
+  return out;
+}
+
 function extractJsonLd(html) {
   const nodes = [];
   const regex = /<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
@@ -836,6 +916,37 @@ const FEEDS = [
     errors: [],
   },
   {
+    type: 'woo',
+    sourceId: 'paragon-computer',
+    base: 'https://paragoncomputer.com',
+    pages: 3,
+    max: 150,
+    defaultCondition: 'new',
+    defaultCity: 'Cairo',
+    errors: [],
+  },
+  {
+    type: 'opencart',
+    sourceId: 'maximum-hardware',
+    pages: [
+      { url: 'https://maximumhardware.store/processors', category: 'CPU' },
+      { url: 'https://maximumhardware.store/motherboards', category: 'Motherboard' },
+      { url: 'https://maximumhardware.store/memory', category: 'RAM' },
+      { url: 'https://maximumhardware.store/graphic-card', category: 'GPU' },
+      { url: 'https://maximumhardware.store/ssd', category: 'SSD' },
+      { url: 'https://maximumhardware.store/fans-pc-cooling', category: 'Cooling' },
+      { url: 'https://maximumhardware.store/power-supply', category: 'PSU' },
+      { url: 'https://maximumhardware.store/cases', category: 'Case' },
+      { url: 'https://maximumhardware.store/monitors', category: 'Monitor' },
+      { url: 'https://maximumhardware.store/accessories', category: 'Peripherals' },
+    ],
+    pagesPerCategory: 1,
+    max: 600,
+    defaultCondition: 'new',
+    defaultCity: 'Cairo',
+    errors: [],
+  },
+  {
     type: 'yojad',
     sourceId: 'yojad',
     max: 110,
@@ -898,6 +1009,7 @@ async function main() {
       let raw;
       if (feed.type === 'woo') raw = await crawlWoo(feed);
       else if (feed.type === 'shopify') raw = await crawlShopify(feed);
+      else if (feed.type === 'opencart') raw = await crawlOpenCart(feed);
       else if (feed.type === 'yojad') raw = await crawlYojad(feed);
       else if (feed.type === 'opensooq') raw = await crawlOpenSooq(feed);
       else raw = [];

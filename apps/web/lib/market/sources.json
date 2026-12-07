@@ -102,7 +102,6 @@
     "noteAr": "منصة عقارات في الأساس؛ ندرجها ضمن شبكة الإعلانات العامة للاكتمال فقط.",
     "noteEn": "Primarily a property platform; listed under general classifieds for completeness only."
   },
-
   {
     "id": "kimostore",
     "name": "Kimo Store",
@@ -349,11 +348,26 @@
     "homepage": "https://maximumhardware.store",
     "type": "store",
     "condition": "new",
-    "access": "google-index",
+    "access": "public-pages",
     "group": "retail",
     "priority": 75,
-    "noteAr": "متجر قطع كمبيوتر في سوق العصر، عروض وباندلات DDR5.",
-    "noteEn": "PC parts store in Souq El Asr with DDR5 bundles and offers."
+    "noteAr": "متجر قطع كمبيوتر في سوق العصر، نقرأ صفحات الأقسام العامة فقط ونرسل الزائر للإعلان الأصلي.",
+    "noteEn": "PC parts store in Souq El Asr. We read public category pages only and send visitors to the original product page."
+  },
+  {
+    "id": "paragon-computer",
+    "name": "Paragon Computer",
+    "nameAr": "باراجون كمبيوتر",
+    "domain": "paragoncomputer.com",
+    "homepage": "https://paragoncomputer.com",
+    "type": "store",
+    "condition": "new",
+    "access": "public-api",
+    "group": "retail",
+    "priority": 74,
+    "searchTemplate": "https://paragoncomputer.com/?s={q}&post_type=product",
+    "noteAr": "متجر أجهزة وقطع كمبيوتر مستوردة. نقرأ كتالوج المتجر العام ونعرض السعر مع رابط المنتج.",
+    "noteEn": "Imported PCs and parts store. We read its public catalog and show prices with links to the original product."
   },
   {
     "id": "baraka-computer",
@@ -394,7 +408,7 @@
     "access": "google-index",
     "group": "retail",
     "priority": 65,
-    "noteAr": "قطع كمبيوتر وهاردوير.", 
+    "noteAr": "قطع كمبيوتر وهاردوير.",
     "noteEn": "PC components and hardware."
   },
   {
@@ -554,7 +568,6 @@
     "noteAr": "متجر كمبيوتر مصري؛ يظهر عبر بحث جوجل.",
     "noteEn": "Egyptian computer store surfaced through Google."
   },
-
   {
     "id": "fb-group-buy-sell-hardware",
     "name": "Buy & Sell Computer Hardware Egypt",
@@ -678,16 +691,16 @@
   {
     "id": "fb-madina-computer",
     "name": "Madinah Computer",
-    "nameAr": "المدهينة للكمبيوتر",
+    "nameAr": "المدينة للكمبيوتر",
     "domain": null,
-    "homepage": "https://www.facebook.com/p/%D8%A7%D9%84%D9%85%D8%AE%D9%8A%D9%86%D9%87-%D9%84%D9%84%D9%83%D9%85%D8%A8%D9%8A%D8%AA%D8%B1-100064152340362/",
+    "homepage": "https://www.facebook.com/p/%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D9%87-%D9%84%D9%84%D9%83%D9%85%D8%A8%D9%8A%D9%88%D8%AA%D8%B1-100064152340362/",
     "type": "social",
     "condition": "used",
     "access": "deep-link",
     "group": "social",
     "priority": 46,
     "searchTemplate": "https://www.facebook.com/search/top?q={q}",
-    "noteAr": "صفحة فيسبوك لمتجر كمبيوتر (المدهينة). نوجّه الزائر للبحث المباشر ولا نسحب بيانات من فيسبوك.",
+    "noteAr": "صفحة فيسبوك لمتجر كمبيوتر (المدينة). نوجّه الزائر للبحث المباشر ولا نسحب بيانات من فيسبوك.",
     "noteEn": "Facebook page for a computer store (Madinah). Visitors get a direct search link; no Facebook scraping."
   }
 ]

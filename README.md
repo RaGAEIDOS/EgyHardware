@@ -20,16 +20,16 @@ EgyHardware يجمع إعلانات قطع الكمبيوتر من متاجر و
 - **أسعار بالجنيه المصري**، وروابط `rel="noopener noreferrer nofollow"` إلى الإعلان الأصلي.
 - **مقارنة على مستوى المنتج**: صفحة لكل منتج تجمع العروض من أكثر من مصدر.
 - **استوديو تجميع PC**: اختيار كل قطعة، حساب الإجمالي، فحص التوافق، حفظ التجميعة ومشاركتها برابط.
-- **دليل 45 مصدراً مصرياً** مع حالة التغطية وروابط البحث المباشرة.
+- **دليل 48 مصدراً مصرياً** مع حالة التغطية وروابط البحث المباشرة.
 - **عربي أولاً (RTL)** مع تبديل إنجليزي، وضع داكن، وتصميم يبدأ من الموبايل.
-- **تحديث كتالوج تلقائي كل 6 ساعات** عبر GitHub Actions.
+- **تحديث كتالوج تلقائي كل 3 ساعات** عبر GitHub Actions.
 - **عداد زائرين الآن**: عدّاد مباشر للجلسات النشطة في المتصفح، يحدّث كل 30 ثانية.
 
 ### كيف يعمل
 
 1. ملف `apps/web/lib/market/catalog.json` هو مصدر البيانات وقت التشغيل: لقطة حقيقية من السوق المصري.
 2. سكربت `scripts/build-catalog.mjs` يقرأ صفحات/واجهات عامة من المتاجر، ينظّف العناوين، يستنتج التصنيف والحالة، ويكتب اللقطة.
-3. GitHub Actions يشغّل السكربت كل 6 ساعات ويثبّت تغييرات الكتالوج، ثم يعيد Vercel النشر تلقائياً.
+3. GitHub Actions يشغّل السكربت كل 3 ساعات ويثبّت تغييرات الكتالوج، ثم يعيد Vercel النشر تلقائياً.
 4. لا يتم كشط المواقع أثناء طلب الزائر؛ الصفحات تُبنى من اللقطة، لذلك الموقع سريع ويعمل حتى بدون قاعدة بيانات.
 
 **لا نعيد استضافة صور البائعين ولا ننسخ أوصافهم.** نحتفظ بالعنوان والسعر والصورة المصغرة والمدينة ووقت الرصد والرابط فقط.
@@ -78,11 +78,11 @@ npm run catalog
 - يعمل بدون أي مفاتيح، ويستخدم فقط الصفحات والواجهات العامة.
 - يحترم `robots.txt` وحدود المعدل، ولا يتجاوز تسجيل الدخول أو حماية المواقع.
 - عند توفر مفاتيح Google يضيف نتائج الاكتشاف تلقائياً.
-- `.github/workflows/catalog.yml` يشغّله كل 6 ساعات (`0 */6 * * *`) أو يدوياً من تبويب Actions، ثم يثبّت `catalog.json` إذا تغيّر.
+- `.github/workflows/catalog.yml` يشغّله كل 3 ساعات (`0 */3 * * *`) أو يدوياً من تبويب Actions، ثم يثبّت `catalog.json` إذا تغيّر.
 
 ### المصادر
 
-دليل المصادر في `apps/web/lib/market/sources.json` ويشمل 45 موقعاً/مجموعة مصرية. بعض المصادر توفر صفحات عامة قابلة للقراءة، وبعضها (Dubizzle وAmazon وFacebook وB.TECH وغيرها) يظهر كرابط بحث مباشر فقط لأن القراءة الآلية محجوبة أو غير مسموحة. صفحة `/sources` تعرض التغطية الحالية لكل مصدر.
+دليل المصادر في `apps/web/lib/market/sources.json` ويشمل 48 موقعاً/مجموعة مصرية. بعض المصادر توفر صفحات عامة قابلة للقراءة، وبعضها (Dubizzle وAmazon وFacebook وB.TECH وغيرها) يظهر كرابط بحث مباشر فقط لأن القراءة الآلية محجوبة أو غير مسموحة. صفحة `/sources` تعرض التغطية الحالية لكل مصدر.
 
 ### استوديو التجميع
 
@@ -112,7 +112,7 @@ apps/web                 تطبيق Next.js (App Router)
 apps/scraper             سكرابر اختياري (Node + Cheerio)
 packages/shared          أنواع، تطبيع، تنبيهات، مخطط قاعدة البيانات
 scripts/build-catalog.mjs بناء الكتالوج من المصادر العامة
-.github/workflows/       تحديث الكتالوج كل 6 ساعات
+.github/workflows/       تحديث الكتالوج كل 3 ساعات
 ```
 
 ### قانوني وإخلاء مسؤولية
@@ -136,16 +136,16 @@ EgyHardware unifies PC hardware listings from Egyptian stores and classifieds in
 - **EGP prices** and outbound links marked `rel="noopener noreferrer nofollow"`.
 - **Product-level comparison** pages that group offers across sources.
 - **PC build studio**: pick every part, calculate the total, check compatibility, save and share builds.
-- **45-source Egyptian directory** with coverage state and direct search links.
+- **48-source Egyptian directory** with coverage state and direct search links.
 - **Arabic-first RTL** with an English toggle, dark mode and mobile-first layout.
-- **Automatic catalog refresh every 6 hours** through GitHub Actions.
+- **Automatic catalog refresh every 3 hours** through GitHub Actions.
 - **Live visitors now**: real-time badge for active sessions (random browser id, heartbeat every 30 seconds).
 
 ### How it works
 
 1. `apps/web/lib/market/catalog.json` is the runtime data source: a real snapshot of the Egyptian market.
 2. `scripts/build-catalog.mjs` reads public pages/APIs, cleans titles, infers category and condition, and writes the snapshot.
-3. GitHub Actions runs the script every 6 hours, commits catalog changes, and Vercel redeploys automatically.
+3. GitHub Actions runs the script every 3 hours, commits catalog changes, and Vercel redeploys automatically.
 4. Nothing is scraped during a visitor request. Pages render from the snapshot, so the site is fast and works without a database.
 
 **We do not rehost seller images or copy their descriptions.** We store only title, price, thumbnail URL, city, observation time and the original link.
@@ -194,11 +194,11 @@ npm run catalog
 - Runs without keys and uses public pages/APIs only.
 - Respects `robots.txt` and rate limits; no logins and no anti-bot bypass.
 - Adds discovery results automatically when Google keys are present.
-- `.github/workflows/catalog.yml` runs every 6 hours (`0 */6 * * *`) or manually from the Actions tab, then commits `catalog.json` if it changed.
+- `.github/workflows/catalog.yml` runs every 3 hours (`0 */3 * * *`) or manually from the Actions tab, then commits `catalog.json` if it changed.
 
 ### Sources
 
-The source directory lives in `apps/web/lib/market/sources.json` and covers 45 Egyptian stores, classifieds and groups. Some expose public pages we can read; others (Dubizzle, Amazon, Facebook, B.TECH and more) are search-link only because automated reading is blocked or not permitted. `/sources` shows current coverage per source.
+The source directory lives in `apps/web/lib/market/sources.json` and covers 48 Egyptian stores, classifieds and groups. Some expose public pages we can read; others (Dubizzle, Amazon, Facebook, B.TECH and more) are search-link only because automated reading is blocked or not permitted. `/sources` shows current coverage per source.
 
 ### PC build studio
 
@@ -228,7 +228,7 @@ apps/web                 Next.js app (App Router)
 apps/scraper             Optional scraper (Node + Cheerio)
 packages/shared          Types, normalization, alerts, DB schema
 scripts/build-catalog.mjs Catalog builder for public sources
-.github/workflows/       Catalog refresh every 6 hours
+.github/workflows/       Catalog refresh every 3 hours
 ```
 
 ### Legal and disclaimer
