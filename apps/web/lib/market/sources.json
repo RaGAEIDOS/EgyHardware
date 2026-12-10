@@ -84,8 +84,8 @@
     "condition": "used",
     "access": "deep-link",
     "group": "social",
-    "priority": 90,
-    "searchTemplate": "https://www.facebook.com/marketplace/search/?query={q}&location=Cairo",
+    "priority": 95,
+    "searchTemplate": "https://www.facebook.com/marketplace/egypt/search?query={q}",
     "noteAr": "أكبر سوق مستعمل في مصر. نوجهك للبحث مباشرة ولا نسحب أي بيانات من فيسبوك.",
     "noteEn": "Egypt's largest used market. We send you to Marketplace search and never scrape Facebook data."
   },

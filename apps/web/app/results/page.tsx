@@ -9,6 +9,7 @@ import { ResultsFilters } from '@/components/results-filters';
 import { SearchBar } from '@/components/search-bar';
 import { SortTabs } from '@/components/sort-tabs';
 import { SourceSearchLinks } from '@/components/source-search-links';
+import { FacebookCta } from '@/components/facebook-cta';
 import { ClockIcon, GlobeIcon, SparkIcon } from '@/components/icons';
 import { CATEGORY_LABELS } from '@/lib/categories';
 import { getDictionary, getServerLang } from '@/lib/i18n/server';
@@ -199,6 +200,13 @@ export default async function ResultsPage({ searchParams }: ResultsPageProps) {
               </div>
             </section>
           ) : null}
+
+          <FacebookCta
+            query={filters.q || categoryLabel || (lang === 'ar' ? 'قطع كمبيوتر' : 'PC parts')}
+            label={dict.listing.searchOnFacebook}
+            hint={dict.results.facebookHint}
+            className="mt-8"
+          />
 
           <SourceSearchLinks query={filters.q || categoryLabel} dict={dict} lang={lang} />
 

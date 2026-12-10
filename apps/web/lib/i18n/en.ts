@@ -105,6 +105,7 @@ const en = {
     trySearch: 'Try a popular search',
     sourceLinksTitle: 'Search the same part on the sources',
     sourceLinksSubtitle: 'Direct search links or Google across Egyptian stores and marketplaces.',
+    facebookHint: 'Opens Facebook Marketplace Egypt with the same words — requires a Facebook login.',
     googleLive: 'Live Google results',
     googleDisabled: 'Add GOOGLE_API_KEY and GOOGLE_CSE_ID to enable live Google results.',
     median: 'Median',

@@ -10,6 +10,7 @@ import { ResultsFilters } from '@/components/results-filters';
 import { SectionHeading } from '@/components/section-heading';
 import { SortTabs } from '@/components/sort-tabs';
 import { SourceSearchLinks } from '@/components/source-search-links';
+import { FacebookCta } from '@/components/facebook-cta';
 import { CATEGORIES, CATEGORY_LABELS } from '@/lib/categories';
 import { getDictionary, getServerLang } from '@/lib/i18n/server';
 import { formatPrice, timeAgo } from '@/lib/format';
@@ -186,6 +187,12 @@ export default function CategoryPage({ params, searchParams }: CategoryPageProps
         </div>
       </section>
 
+      <FacebookCta
+        query={`${label.ar} ${label.en}`}
+        label={dict.listing.searchOnFacebook}
+        hint={dict.results.facebookHint}
+        className="mt-10"
+      />
       <SourceSearchLinks query={name} dict={dict} lang={lang} limit={6} />
     </main>
   );

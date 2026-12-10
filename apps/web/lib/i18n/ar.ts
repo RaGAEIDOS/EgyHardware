@@ -105,6 +105,7 @@ const ar = {
     trySearch: 'جرّب بحثاً شائعاً',
     sourceLinksTitle: 'ابحث عن نفس القطعة في المصادر',
     sourceLinksSubtitle: 'روابط بحث مباشرة أو عبر جوجل في المتاجر والأسواق المصرية.',
+    facebookHint: 'يفتح ماركت بليس مصر بنفس كلمات البحث — يتطلب تسجيل دخول فيسبوك.',
     googleLive: 'نتائج جوجل المباشرة',
     googleDisabled: 'أضف GOOGLE_API_KEY وGOOGLE_CSE_ID لتفعيل نتائج جوجل المباشرة.',
     median: 'الوسيط',
