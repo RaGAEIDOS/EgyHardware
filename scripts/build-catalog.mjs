@@ -604,13 +604,18 @@ function parseOpenCartCards(html) {
     const priceBlock =
       chunk.match(/<span\s+class="price-(?:new|normal)">([\s\S]*?)<\/span>/i) ??
       chunk.match(/<div\s+class="price">([\s\S]*?)<\/div>/i);
-    const image = chunk.match(/<img\s+src="([^"]+)"/i);
-    const brand = chunk.match(/<span\s+class="stat-1">[\s\S]*?<a\s+href="[^"]*">([\s\S]*?)<\/a>/i);
+    // Prefer lazy-loaded data-src; never keep inline placeholder data: URIs.
+    const lazyImage = chunk.match(/data-src="([^"]+)"/i);
+    const eagerImage = [...chunk.matchAll(/<img\s+src="([^"]+)"/gi)]
+      .map((match) => match[1])
+      .find((candidate) => !candidate.startsWith('data:'));
+    const imageUrl = [lazyImage?.[1], eagerImage].find((candidate) => candidate && !candidate.startsWith('data:')) ?? null;
+    const brand = chunk.match(/<span\s+class="stat-1[^"]*">[\s\S]*?<a\s+href="[^"]*">([\s\S]*?)<\/a>/i);
     cards.push({
       title: stripTags(name[2]),
       url: name[1],
       priceEgp: parsePrice(stripTags(priceBlock?.[1] ?? '')),
-      imageUrl: image?.[1] ?? null,
+      imageUrl,
       brand: brand ? stripTags(brand[1]) : null,
       availability: /out\s*of\s*stock|sold\s*out/i.test(chunk) ? 'out-of-stock' : 'in-stock',
     });
@@ -1106,6 +1111,56 @@ const FEEDS = [
       { url: 'https://www.yojad.com/ar-eg/computers-laptops/computer-monitors', category: 'Monitor' },
       { url: 'https://www.yojad.com/ar-eg/computers-laptops/accessories', category: 'Peripherals' },
     ],
+  },
+  {
+    type: 'woo',
+    sourceId: 'hardwaremarket',
+    base: 'https://hardwaremarket.net',
+    pages: 3,
+    max: 150,
+    defaultCondition: 'new',
+    defaultCity: 'Cairo',
+    errors: [],
+  },
+  {
+    type: 'woo',
+    sourceId: 'tsb-eg',
+    base: 'https://www.tsb-eg.com',
+    pages: 2,
+    max: 120,
+    defaultCondition: 'new',
+    defaultCity: 'Cairo',
+    errors: [],
+  },
+  {
+    type: 'woo',
+    sourceId: 'hw-egypt',
+    base: 'https://hw-egypt.com',
+    pages: 2,
+    max: 120,
+    defaultCondition: 'new',
+    defaultCity: 'Cairo',
+    errors: [],
+  },
+  {
+    type: 'woo',
+    sourceId: 'gc-hardware',
+    base: 'https://gc-hardware.net',
+    pages: 2,
+    max: 100,
+    defaultCondition: 'new',
+    defaultCity: 'Cairo',
+    errors: [],
+  },
+  {
+    type: 'shopify',
+    sourceId: 'ahw',
+    base: 'https://ahw.store',
+    pages: 2,
+    max: 100,
+    defaultCondition: 'new',
+    defaultCity: 'Cairo',
+    errors: [],
   },
   {
     type: 'opensooq',
