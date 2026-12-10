@@ -143,6 +143,25 @@
       radial-gradient(40% 40% at 85% 20%, hsl(190 80% 50% / 0.12) 0%, transparent 70%);
   }
 
+  /* Frosted glass surface used across the home page (mockup variant 1). */
+  .glass {
+    background-image: linear-gradient(180deg, hsl(var(--card) / 0.74) 0%, hsl(var(--card) / 0.52) 100%);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    box-shadow:
+      0 1px 0 0 hsl(0 0% 100% / 0.05),
+      0 24px 50px -30px hsl(var(--foreground) / 0.35);
+  }
+
+  /* Soft emerald glow behind the hero search field and key panels. */
+  .glow-brand {
+    box-shadow: 0 22px 55px -25px hsl(var(--primary) / 0.6);
+  }
+
+  .glow-brand-sm {
+    box-shadow: 0 14px 34px -18px hsl(var(--primary) / 0.55);
+  }
+
   .product-stage {
     background-color: hsl(210 22% 96%);
     background-image:

@@ -44,7 +44,7 @@ export function ListingCard({ listing, dealLabel = null, peerCount, productHref 
       : 0;
 
   return (
-    <article className="card-rise group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border/80 bg-card transition-all duration-200 hover:-translate-y-1 hover:border-primary/45 hover:shadow-2xl hover:shadow-primary/10">
+    <article className="card-rise group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border/80 bg-card/85 backdrop-blur-xl transition-all duration-200 hover:-translate-y-1 hover:border-primary/45 hover:bg-card hover:shadow-2xl hover:shadow-primary/10">
       <a
         href={listing.url}
         target="_blank"

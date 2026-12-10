@@ -13,11 +13,11 @@ export function StatsStrip({ stats, dict, lang }: { stats: HomeStats; dict: Dict
   ];
 
   return (
-    <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border/80 bg-border/60 shadow-xl shadow-primary/5 sm:grid-cols-3 lg:grid-cols-6">
+    <dl className="glass grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border/80 bg-border/50 sm:grid-cols-3 lg:grid-cols-6">
       {items.map((item) => (
         <div
           key={item.label}
-          className={cn('stat-cell bg-card px-4 py-4 text-center', item.hero && 'bg-primary/[0.06]')}
+          className={cn('stat-cell bg-card/60 px-4 py-4 text-center', item.hero && 'bg-primary/[0.08]')}
         >
           <dd
             className={cn(

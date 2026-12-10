@@ -31,7 +31,7 @@ export function SiteFooter({ dict, lang }: { dict: Dictionary; lang: Lang }) {
   ];
 
   return (
-    <footer className="relative mt-20 border-t border-border/70 bg-card/40">
+    <footer className="relative mt-20 border-t border-border/70 bg-card/40 backdrop-blur-xl">
       <span
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent"

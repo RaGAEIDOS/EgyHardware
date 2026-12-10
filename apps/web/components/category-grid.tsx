@@ -18,7 +18,7 @@ export function CategoryGrid({ lang }: { lang: Lang }) {
           <Link
             key={category}
             href={`/category/${categorySlug(category)}`}
-            className="card-rise group relative flex items-center gap-3 overflow-hidden rounded-xl border border-border/80 bg-card p-3.5 transition-all duration-200 hover:-translate-y-1 hover:border-primary/45 hover:shadow-xl hover:shadow-primary/10"
+            className="card-rise group relative flex items-center gap-3 overflow-hidden rounded-xl border border-border/80 bg-card/75 p-3.5 backdrop-blur-xl transition-all duration-200 hover:-translate-y-1 hover:border-primary/45 hover:bg-card hover:shadow-xl hover:shadow-primary/10"
           >
             <span className="pointer-events-none absolute -end-5 -top-6 h-16 w-16 rounded-full bg-primary/8 transition-transform duration-300 group-hover:scale-[1.6]" />
             <span className="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 text-primary ring-1 ring-primary/20 transition-all duration-300 group-hover:from-primary group-hover:to-emerald-500 group-hover:text-primary-foreground group-hover:shadow-lg group-hover:shadow-primary/25">

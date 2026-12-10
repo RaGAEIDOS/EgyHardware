@@ -10,7 +10,7 @@ export function ProductCard({ product, dict, lang }: { product: ProductGroupSumm
   return (
     <Link
       href={`/products/${product.slug}`}
-      className="card-rise group flex h-full flex-col overflow-hidden rounded-2xl border border-border/80 bg-card transition-all duration-200 hover:-translate-y-1 hover:border-primary/45 hover:shadow-2xl hover:shadow-primary/10"
+      className="card-rise group flex h-full flex-col overflow-hidden rounded-2xl border border-border/80 bg-card/85 backdrop-blur-xl transition-all duration-200 hover:-translate-y-1 hover:border-primary/45 hover:bg-card hover:shadow-2xl hover:shadow-primary/10"
     >
       <div className="product-stage relative flex h-40 items-center justify-center overflow-hidden border-b border-border/60">
         <ExternalImage

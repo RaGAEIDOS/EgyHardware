@@ -82,7 +82,7 @@ export default function HomePage() {
           </p>
 
           <div className="fade-up mx-auto mt-7 max-w-3xl" style={{ animationDelay: '180ms' }}>
-            <SearchBar placeholder={dict.home.searchPlaceholder} buttonLabel={dict.home.searchButton} className="shadow-2xl shadow-primary/15" />
+            <SearchBar placeholder={dict.home.searchPlaceholder} buttonLabel={dict.home.searchButton} className="glow-brand" />
           </div>
 
           <div className="fade-up mt-4 flex flex-wrap items-center justify-center gap-2" style={{ animationDelay: '240ms' }}>
@@ -145,7 +145,7 @@ export default function HomePage() {
         ) : null}
 
         <section className="pt-14">
-          <div className="relative overflow-hidden rounded-3xl border border-primary/25 bg-gradient-to-br from-primary/15 via-card to-card p-6 sm:p-10">
+          <div className="relative overflow-hidden rounded-3xl border border-primary/25 bg-gradient-to-br from-primary/15 via-card to-card p-6 shadow-2xl shadow-primary/10 backdrop-blur-xl sm:p-10">
             <div className="absolute -end-10 -top-16 h-56 w-56 rounded-full bg-primary/20 blur-3xl" />
             <div className="relative grid items-center gap-6 lg:grid-cols-[1.4fr_1fr]">
               <div>
@@ -161,7 +161,7 @@ export default function HomePage() {
                   <span className="chip">{dict.builder.share}</span>
                 </div>
               </div>
-              <div className="flex flex-col gap-2.5 rounded-2xl border border-border/70 bg-background/70 p-4 backdrop-blur">
+              <div className="flex flex-col gap-2.5 rounded-2xl border border-border/70 bg-background/60 p-4 backdrop-blur-xl">
                 {[
                   { label: dict.builder.checks.socket, value: 'AM4 / AM5 / LGA1700' },
                   { label: dict.builder.checks.ram, value: 'DDR4 / DDR5' },
@@ -207,7 +207,7 @@ export default function HomePage() {
                 <Link
                   key={group}
                   href="/sources"
-                  className="card-rise group surface p-4 transition-all hover:-translate-y-1 hover:border-primary/45 hover:shadow-xl hover:shadow-primary/10"
+                  className="card-rise group glass rounded-2xl border border-border/80 p-4 transition-all hover:-translate-y-1 hover:border-primary/45 hover:shadow-xl hover:shadow-primary/10"
                 >
                   <div className="flex items-center justify-between">
                     <h3 className="text-sm font-bold">{SOURCE_GROUP_LABELS[group][lang]}</h3>
@@ -239,7 +239,7 @@ export default function HomePage() {
           <SectionHeading title={dict.home.howTitle} icon={<LogoIcon className="h-5 w-5 text-primary" />} />
           <div className="grid gap-3 sm:grid-cols-3">
             {dict.home.howSteps.map((step, index) => (
-              <div key={step.title} className="card-rise surface relative overflow-hidden p-5 transition-all hover:-translate-y-1 hover:border-primary/40">
+              <div key={step.title} className="card-rise glass relative overflow-hidden rounded-2xl border border-border/80 p-5 transition-all hover:-translate-y-1 hover:border-primary/40">
                 <span className="text-gradient-brand absolute -end-1 -top-3 text-6xl font-extrabold opacity-90">{index + 1}</span>
                 <h3 className="text-sm font-bold">{step.title}</h3>
                 <p className="mt-2 text-xs leading-6 text-muted-foreground">{step.body}</p>
@@ -249,7 +249,7 @@ export default function HomePage() {
         </section>
 
         <section className="pt-14">
-          <div className="surface p-6 sm:p-8">
+          <div className="glass rounded-2xl border border-border/80 p-6 sm:p-8">
             <h2 className="text-lg font-extrabold sm:text-xl">{dict.home.seoTitle}</h2>
             <p className="mt-3 text-sm leading-8 text-muted-foreground">{dict.home.seoBody}</p>
             <div className="mt-4 flex flex-wrap gap-2">

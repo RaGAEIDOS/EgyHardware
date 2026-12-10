@@ -21,7 +21,7 @@ export function SearchBar({ placeholder, buttonLabel, defaultValue, compact = fa
         aria-label={placeholder}
         autoComplete="off"
         className={cn(
-          'w-full rounded-full border border-border/80 bg-background/80 text-sm text-foreground shadow-sm outline-none transition-all placeholder:text-muted-foreground/80 hover:border-primary/30 focus:border-primary/50 focus:bg-background focus:ring-4 focus:ring-primary/10',
+          'w-full rounded-full border border-border/80 bg-background/70 text-sm text-foreground shadow-sm outline-none backdrop-blur transition-all placeholder:text-muted-foreground/80 hover:border-primary/30 focus:border-primary/50 focus:bg-background focus:ring-4 focus:ring-primary/10',
           compact ? 'h-9 pe-3 ps-9' : 'h-12 pe-28 ps-11',
         )}
       />
