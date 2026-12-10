@@ -136,6 +136,13 @@ export default async function ResultsPage({ searchParams }: ResultsPageProps) {
         <SortTabs filters={filters} dict={dict} />
       </div>
 
+      <FacebookCta
+        query={filters.q || categoryLabel || (lang === 'ar' ? 'قطع كمبيوتر' : 'PC parts')}
+        label={dict.listing.searchOnFacebook}
+        hint={dict.results.facebookHint}
+        className="mt-4"
+      />
+
       <div className="mt-5 grid gap-5 lg:grid-cols-[270px_1fr]">
         <div>
           <ResultsFilters facets={result.facets} filters={filters} dict={dict} lang={lang} />
@@ -200,13 +207,6 @@ export default async function ResultsPage({ searchParams }: ResultsPageProps) {
               </div>
             </section>
           ) : null}
-
-          <FacebookCta
-            query={filters.q || categoryLabel || (lang === 'ar' ? 'قطع كمبيوتر' : 'PC parts')}
-            label={dict.listing.searchOnFacebook}
-            hint={dict.results.facebookHint}
-            className="mt-8"
-          />
 
           <SourceSearchLinks query={filters.q || categoryLabel} dict={dict} lang={lang} />
 

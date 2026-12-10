@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { CategoryGrid } from '@/components/category-grid';
 import { Disclaimer } from '@/components/disclaimer';
+import { FacebookCta } from '@/components/facebook-cta';
 import { LiveVisitors } from '@/components/live-visitors';
 import { ListingGrid } from '@/components/listing-grid';
 import { ProductCard } from '@/components/product-card';
@@ -96,6 +97,14 @@ export default function HomePage() {
                 {query}
               </Link>
             ))}
+          </div>
+
+          <div className="fade-up mx-auto mt-6 max-w-md" style={{ animationDelay: '270ms' }}>
+            <FacebookCta
+              query={lang === 'ar' ? 'قطع كمبيوتر مستعملة' : 'used PC parts'}
+              label={dict.listing.searchOnFacebook}
+              hint={dict.results.facebookHint}
+            />
           </div>
 
           <div className="fade-up mx-auto mt-9 max-w-5xl" style={{ animationDelay: '300ms' }}>
