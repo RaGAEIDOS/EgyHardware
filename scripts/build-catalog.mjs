@@ -949,12 +949,16 @@ const FEEDS = [
   {
     type: 'yojad',
     sourceId: 'yojad',
-    max: 110,
+    max: 150,
     errors: [],
     pages: [
       { url: 'https://www.yojad.com/ar-eg/computers-laptops/cairo', city: 'Cairo', category: 'Laptop' },
       { url: 'https://www.yojad.com/ar-eg/computers-laptops/giza', city: 'Giza', category: 'Laptop' },
       { url: 'https://www.yojad.com/ar-eg/computers-laptops/alexandria', city: 'Alexandria', category: 'Laptop' },
+      { url: 'https://www.yojad.com/ar-eg/computers-laptops/pc-parts/alexandria', city: 'Alexandria' },
+      { url: 'https://www.yojad.com/ar-eg/computers-laptops/computer-monitors/alexandria', city: 'Alexandria', category: 'Monitor' },
+      { url: 'https://www.yojad.com/ar-eg/computers-laptops/desktop-computers/alexandria', city: 'Alexandria', category: 'Prebuilt PC' },
+      { url: 'https://www.yojad.com/ar-eg/computers-laptops/accessories/alexandria', city: 'Alexandria', category: 'Peripherals' },
       { url: 'https://www.yojad.com/ar-eg/computers-laptops/laptops', category: 'Laptop' },
       { url: 'https://www.yojad.com/ar-eg/computers-laptops/laptops?page=2', category: 'Laptop' },
       { url: 'https://www.yojad.com/ar-eg/computers-laptops/laptops?page=3', category: 'Laptop' },
@@ -969,7 +973,7 @@ const FEEDS = [
   {
     type: 'opensooq',
     sourceId: 'opensooq-eg',
-    max: 210,
+    max: 280,
     errors: [],
     pages: [
       { url: 'https://eg.opensooq.com/en/cairo/computers-and-laptops/computer-parts-and-components', city: 'Cairo' },
@@ -986,6 +990,10 @@ const FEEDS = [
       { url: 'https://eg.opensooq.com/en/alexandria/computers-and-laptops/computer-parts-and-components', city: 'Alexandria' },
       { url: 'https://eg.opensooq.com/en/alexandria/computers-and-laptops/laptops', city: 'Alexandria', category: 'Laptop' },
       { url: 'https://eg.opensooq.com/en/alexandria/computers-and-laptops/computers', city: 'Alexandria', category: 'Prebuilt PC' },
+      { url: 'https://eg.opensooq.com/en/alexandria/computers-and-laptops/gaming-pc', city: 'Alexandria', category: 'Prebuilt PC' },
+      { url: 'https://eg.opensooq.com/en/alexandria/computers-and-laptops/monitors', city: 'Alexandria', category: 'Monitor' },
+      { url: 'https://eg.opensooq.com/en/alexandria/computers-and-laptops/accessories', city: 'Alexandria' },
+      { url: 'https://eg.opensooq.com/en/alexandria/computers-and-laptops/keyboards', city: 'Alexandria', category: 'Peripherals' },
     ],
   },
 ];

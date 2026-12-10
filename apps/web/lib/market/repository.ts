@@ -88,6 +88,7 @@ function valueFacet(items: MarketListing[], pick: (listing: MarketListing) => st
 
 function sortListings(items: MarketListing[], sort: MarketSearchFilters['sort'], query: string): MarketListing[] {
   const available = (listing: MarketListing) => (listing.availability === 'in-stock' ? 0 : 1);
+  const alexandria = (listing: MarketListing) => (listing.city === 'Alexandria' ? 0 : 1);
   return [...items].sort((a, b) => {
     if (sort === 'newest') {
       return new Date(b.lastSeen).getTime() - new Date(a.lastSeen).getTime() || b.lastChecked.localeCompare(a.lastChecked);
@@ -104,9 +105,9 @@ function sortListings(items: MarketListing[], sort: MarketSearchFilters['sort'],
       const scoreA = searchScore(a, query);
       const scoreB = searchScore(b, query);
       if (scoreB !== scoreA) return scoreB - scoreA;
-      return available(a) - available(b) || (a.priceEgp ?? Number.POSITIVE_INFINITY) - (b.priceEgp ?? Number.POSITIVE_INFINITY);
+      return alexandria(a) - alexandria(b) || available(a) - available(b) || (a.priceEgp ?? Number.POSITIVE_INFINITY) - (b.priceEgp ?? Number.POSITIVE_INFINITY);
     }
-    return available(a) - available(b) || (a.priceEgp ?? Number.POSITIVE_INFINITY) - (b.priceEgp ?? Number.POSITIVE_INFINITY);
+    return available(a) - available(b) || alexandria(a) - alexandria(b) || (a.priceEgp ?? Number.POSITIVE_INFINITY) - (b.priceEgp ?? Number.POSITIVE_INFINITY);
   });
 }
 

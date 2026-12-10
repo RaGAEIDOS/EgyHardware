@@ -363,5 +363,7 @@ export function searchScore(listing: MarketListing, query: string): number {
   if (listing.availability === 'in-stock') score += 1;
   if (listing.priceEgp !== null) score += 0.5;
   if (listing.imageUrl) score += 0.25;
+  // Small home-market bias: Alexandria offers surface slightly earlier.
+  if (listing.city === 'Alexandria') score += 2;
   return score;
 }
