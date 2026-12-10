@@ -11,7 +11,7 @@ import { CATEGORY_LABELS } from '@/lib/categories';
 import { getDictionary, getServerLang } from '@/lib/i18n/server';
 import { formatPrice, timeAgo } from '@/lib/format';
 import { formatCity } from '@/lib/market/cities';
-import { categorySlug, getProductBySlug, getRelatedProducts } from '@/lib/market/repository';
+import { assessMarketDeal, categorySlug, getProductBySlug, getRelatedProducts } from '@/lib/market/repository';
 import { cn } from '@/lib/utils';
 
 interface ProductPageProps {
@@ -213,7 +213,9 @@ export default function ProductPage({ params }: ProductPageProps) {
             </span>
           </div>
           <ul className="divide-y divide-border/60">
-            {offers.map((offer) => (
+            {offers.map((offer) => {
+              const deal = assessMarketDeal(offer);
+              return (
               <li key={offer.id} className="flex flex-wrap items-center gap-3 px-4 py-3.5 transition-colors hover:bg-muted/40">
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-semibold">{offer.sourceName}</p>
@@ -242,7 +244,11 @@ export default function ProductPage({ params }: ProductPageProps) {
                 </div>
                 <div className="text-end">
                   <p className="text-base font-extrabold tabular-nums">{formatPrice(offer.priceEgp, lang)}</p>
-                  {offer.dealRatio !== null && offer.dealRatio <= 0.82 ? (
+                  {deal === 'overpriced' || deal === 'overpriced-extreme' ? (
+                    <p className="max-w-[11rem] text-[10px] font-bold leading-4 text-rose-600 dark:text-rose-400">
+                      {deal === 'overpriced-extreme' ? dict.listing.overpricedExtreme : dict.listing.overpriced}
+                    </p>
+                  ) : deal === 'good-deal' ? (
                     <p className="text-[10px] font-semibold text-primary">{dict.listing.deal}</p>
                   ) : null}
                 </div>
@@ -256,7 +262,8 @@ export default function ProductPage({ params }: ProductPageProps) {
                   <ExternalLinkIcon className="h-3.5 w-3.5" />
                 </a>
               </li>
-            ))}
+              );
+            })}
           </ul>
           <div className="border-t border-border/60 px-4 py-3 text-[10px] leading-5 text-muted-foreground">
             {dict.product.disclaimer}

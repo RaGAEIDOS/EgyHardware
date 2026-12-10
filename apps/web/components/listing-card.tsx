@@ -9,7 +9,7 @@ import { formatCity } from '@/lib/market/cities';
 import type { MarketListing } from '@/lib/market/types';
 import type { DealLabel } from '@/lib/deal';
 import { cn } from '@/lib/utils';
-import { CategoryIcon, ClockIcon, ExternalLinkIcon, MapPinIcon, TagIcon } from './icons';
+import { AlertIcon, CategoryIcon, ClockIcon, ExternalLinkIcon, MapPinIcon, TagIcon } from './icons';
 
 interface ListingCardProps {
   listing: MarketListing;
@@ -146,10 +146,23 @@ export function ListingCard({ listing, dealLabel = null, peerCount, productHref 
 
         <div className="mt-auto pt-3">
           <div className="flex items-end justify-between gap-2">
-            <div>
+            <div className="min-w-0">
               <p className="text-[1.35rem] font-extrabold tracking-tight tabular-nums text-foreground">
                 {listing.priceEgp !== null ? formatPrice(listing.priceEgp, lang) : t('listing.priceOnRequest')}
               </p>
+              {dealLabel === 'overpriced' || dealLabel === 'overpriced-extreme' ? (
+                <p
+                  className={cn(
+                    'mt-1 inline-flex max-w-full items-start gap-1 rounded-md border px-1.5 py-0.5 text-[10px] font-bold leading-4',
+                    dealLabel === 'overpriced-extreme'
+                      ? 'border-rose-500/40 bg-rose-500/15 text-rose-700 dark:text-rose-300'
+                      : 'border-rose-500/25 bg-rose-500/10 text-rose-600 dark:text-rose-400',
+                  )}
+                >
+                  <AlertIcon className="mt-0.5 h-3 w-3 shrink-0" />
+                  <span>{dealLabel === 'overpriced-extreme' ? t('listing.overpricedExtreme') : t('listing.overpriced')}</span>
+                </p>
+              ) : null}
               {priceDrop > 0 ? (
                 <p className="mt-0.5 flex items-center gap-1.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
                   <span className="line-through opacity-60">{formatPrice(listing.previousPriceEgp, lang)}</span>

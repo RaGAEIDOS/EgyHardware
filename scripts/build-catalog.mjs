@@ -176,9 +176,9 @@ function detectCondition(title, fallback = 'new') {
 
 const CATEGORY_RULES = [
   // Accessories and non-PC items must be caught before the component rules.
-  { category: 'Peripherals', pattern: /keyboard|mouse|headset|headphone|gamepad|controller|webcam|microphone|power\s*strip|extension\s*(?:cord|socket)|surge|\bups\b|adapter|charger|cable|كابل|وصله|مشترك|كيبورد|ماوس|فاره|سماعه|هيدست|دراع|laptop\s*(?:stand|bag|sleeve|cooling\s*pad)|حامل\s*لابتوب|شنطة\s*لابتوب|حقيبة\s*لابتوب/i },
-  { category: 'Prebuilt PC', pattern: /prebuilt|pre[-\s]?built|تجميعه|تجميعة|كمبيوتر\s*كامل|gaming\s*pc|desktop\s*pc|tower\s*pc|mini\s*pc|all\s*in\s*one|ready\s*pc|pc\s*bundle|workstation(?!\s*laptop)|كمبيوتر\s*جيمنج|جهاز\s*كمبيوتر|\bباندل\b|\bbundle\b|كيسة.*(?:core|ryzen|رام|ram)|(?:hp|dell|lenovo)\s*aio|aio\s*(?:pc|computer|desktop)|prodesk|elitedesk|optiplex|thinkcentre|veriton|ديسك\s*توب|كمبيوتر\s*مكتبي|جهاز\s*تجميع|تجميع\s*(?:core|ryzen|كمبيوتر)/i },
-  { category: 'Laptop', pattern: /\blaptop\b|\bnotebook\b|macbook|thinkpad|ideapad|elitebook|probook|latitude|victus|legion|pavilion|aspire|vivobook|zenbook|surface\s*laptop|omnibook|inspiron|expertbook|travelmate|precision\s*\d|zbook|raider|ge66|ge76|katana|لابتوب|لاب\s*توب|hp\s*8[0-9]{3}[wp]|\b(?:t420|t430|t440|t450|t460|t470|t480|t490|t580|x1\s*carbon|6470b|6570b|650\s*g1|7490|5480|e5470|840\s*g\d|850\s*g\d|[3-9]\d{2}\s?g\d)\b|core\s*i[3579].*(?:رام|ram).*(?:hdd|ssd|هارد)/i },
+  { category: 'Peripherals', pattern: /printer|laserjet|officejet|deskjet|ecotank|smart\s*tank|طابعه|طابعة|keyboard|mouse|headset|headphone|gamepad|controller|webcam|microphone|power\s*strip|extension\s*(?:cord|socket)|surge|\bups\b|adapter|charger|cable|كابل|وصله|مشترك|كيبورد|ماوس|فاره|سماعه|هيدست|دراع|laptop\s*(?:stand|bag|sleeve|cooling\s*pad)|حامل\s*لابتوب|شنطة\s*لابتوب|حقيبة\s*لابتوب/i },
+  { category: 'Prebuilt PC', pattern: /prebuilt|pre[-\s]?built|تجميعه|تجميعة|(?:كمبيوتر|كومبيوتر)\s*كامل|gaming\s*pc|desktop\s*pc|tower\s*pc|mini\s*pc|all[\s-]*in[\s-]*one|ready\s*pc|pc\s*bundle|workstation(?!\s*laptop)|ورك\s*ستيشن|كمبيوتر\s*جيمنج|جهاز\s*كمبيوتر|باندل|\bbundle\b|(?:سيت|set)\s*(?:[اأ]ب|up)|gaming\s*setup|tower\s*(?:server|workstation)\b|(?:hp|dell|lenovo|compaq|fujitsu)\s+(?:[a-z0-9-]+\s+){0,4}tower\b(?![^|]*\b(?:case|chassis)\b)|(?:كمبيوتر|كومبيوتر|جهاز).{0,60}(?:رام|ram).{0,60}(?:هارد|ssd|hdd)|كيسة.*(?:core|ryzen|رام|ram)|(?:hp|dell|lenovo)\s*aio|aio\s*(?:pc|computer|desktop)|prodesk|elitedesk|optiplex|thinkcentre|veriton|ديسك\s*توب|كمبيوتر\s*مكتبي|جهاز\s*تجميع|تجميع\s*(?:core|ryzen|كمبيوتر)/i },
+  { category: 'Laptop', pattern: /\blaptop\b|\bnotebook\b|macbook|thinkpad|ideapad|elitebook|probook|latitude|victus|legion|pavilion|aspire|vivobook|zenbook|surface\s*laptop|omnibook|inspiron|expertbook|travelmate|precision\s*\d|zbook|raider|ge66|ge76|katana|msi\s*cyborg|msi\s*crosshair|msi\s*prestige|zephyrus|aorus\s*master\s*16\b|\bloq\b|لابتوب|لاب\s*توب|hp\s*8[0-9]{3}[wp]|\b(?:t420|t430|t440|t450|t460|t470|t480|t490|t580|x1\s*carbon|6470b|6570b|650\s*g1|7490|5480|e5470|840\s*g\d|850\s*g\d|[3-9]\d{2}\s?g\d)\b|core\s*i[3579].*(?:رام|ram).*(?:hdd|ssd|هارد)/i },
   { category: 'GPU', pattern: /\bgpu\b|graphics?\s*card|\bvga\b|geforce|\brtx\b|\bgtx\b|\brx\s?\d{3,4}\b|quadro|radeon|كارت\s*شاشه|كرت\s*شاشه|كروت\s*شاشه|كارت\s*جرافيك|كرت\s*جرافيك/i },
   { category: 'Cooling', pattern: /cpu[\s-]*(?:air[\s-]*)?cooler|air\s*cooler|liquid\s*cool|\baio\b|heatsink|thermal\s*(?:paste|grease|compound)|cpu\s*fan|cpu\s*bracket|anti[-\s]*bending/i },
   { category: 'CPU', pattern: /\bcpu\b|processor|ryzen|threadripper|\bepyc\b|core\s*i[3579]|core\s*ultra|pentium|celeron|xeon|athlon|معالج|بروسيسور/i },
@@ -268,8 +268,9 @@ function parseFormFactor(text) {
   return null;
 }
 
-function parseCapacityGb(text) {
-  const match = normalizeArabic(text).match(/(\d+(?:\.\d+)?)\s*(gb|gib|tb|tib)\b/i);
+function parseCapacityGb(text, allowBareG = false) {
+  const units = allowBareG ? '(gb|gib|tb|tib|g)' : '(gb|gib|tb|tib)';
+  const match = normalizeArabic(text).match(new RegExp(`(\\d+(?:\\.\\d+)?)\\s*${units}\\b`, 'i'));
   if (!match) return null;
   const value = Number.parseFloat(match[1]);
   const unit = match[2].toLowerCase();
@@ -289,9 +290,9 @@ function parseCpuModel(title) {
 
 function parseGpuModel(title) {
   const text = normalizeArabic(title);
-  const nvidia = text.match(/\b(rtx|gtx)\s?(\d{3,4})\s?(ti|super)?/i);
+  const nvidia = text.match(/\b(rtx|gtx|gt)\s*[™®]?\s*(\d{3,4})\s?(ti|super)?/i);
   if (nvidia) return `${nvidia[1].toUpperCase()} ${nvidia[2]}${nvidia[3] ? ` ${nvidia[3].toUpperCase()}` : ''}`;
-  const amd = text.match(/\b(rx)\s?(\d{3,4})\s?(xt|gre)?/i);
+  const amd = text.match(/\b(rx)\s*[™®]?\s*(\d{3,4})\s?(xt|gre|xtx)?/i);
   if (amd) return `${amd[1].toUpperCase()} ${amd[2]}${amd[3] ? ` ${amd[3].toUpperCase()}` : ''}`;
   return null;
 }
@@ -363,16 +364,42 @@ function parseSpecs(title, category) {
 }
 
 const CITY_MAP = {
-  القاهره: 'Cairo', القاهرة: 'Cairo', cairo: 'Cairo',
-  الجيزه: 'Giza', الجيزة: 'Giza', giza: 'Giza',
-  الاسكندريه: 'Alexandria', الإسكندرية: 'Alexandria', alexandria: 'Alexandria',
-  المنصوره: 'Mansoura', المنصورة: 'Mansoura', mansoura: 'Mansoura',
-  طنطا: 'Tanta', tanta: 'Tanta', الزقازيق: 'Zagazig', zagazig: 'Zagazig',
-  الاسماعيليه: 'Ismailia', ismailia: 'Ismailia', بورسعيد: 'Port Said', 'port said': 'Port Said',
-  السويس: 'Suez', suez: 'Suez', الغردقه: 'Hurghada', hurghada: 'Hurghada',
-  اسوان: 'Aswan', aswan: 'Aswan', الاقصر: 'Luxor', luxor: 'Luxor',
-  المنيا: 'Minya', minya: 'Minya', اسيوط: 'Asyut', asyut: 'Asyut',
-  دمياط: 'Damietta', damietta: 'Damietta', '6th of october': '6th of October', '6 اكتوبر': '6th of October',
+  // Governorates (all 27)
+  القاهره: 'Cairo', cairo: 'Cairo',
+  الجيزه: 'Giza', giza: 'Giza',
+  الاسكندريه: 'Alexandria', alexandria: 'Alexandria',
+  الدقهليه: 'Dakahlia', dakahlia: 'Dakahlia',
+  'البحر الاحمر': 'Red Sea', البحرالاحمر: 'Red Sea', 'red sea': 'Red Sea', redsea: 'Red Sea',
+  البحيره: 'Beheira', beheira: 'Beheira',
+  الفيوم: 'Fayoum', fayoum: 'Fayoum',
+  الغربيه: 'Gharbia', gharbia: 'Gharbia',
+  الاسماعيليه: 'Ismailia', ismailia: 'Ismailia',
+  المنوفيه: 'Monufia', monufia: 'Monufia',
+  المنيا: 'Minya', minya: 'Minya',
+  القليوبيه: 'Qalyubia', qalyubia: 'Qalyubia',
+  'الوادي الجديد': 'New Valley', الواديالجديد: 'New Valley', 'new valley': 'New Valley', newvalley: 'New Valley',
+  السويس: 'Suez', suez: 'Suez',
+  اسوان: 'Aswan', aswan: 'Aswan',
+  اسيوط: 'Asyut', asyut: 'Asyut',
+  'بني سويف': 'Beni Suef', بنيسويف: 'Beni Suef', 'beni suef': 'Beni Suef', benisuef: 'Beni Suef',
+  بورسعيد: 'Port Said', 'بور سعيد': 'Port Said', 'port said': 'Port Said', portsaid: 'Port Said',
+  دمياط: 'Damietta', damietta: 'Damietta',
+  الشرقيه: 'Sharqia', sharqia: 'Sharqia',
+  'جنوب سيناء': 'South Sinai', جنوبسيناء: 'South Sinai', 'south sinai': 'South Sinai', southsinai: 'South Sinai',
+  'كفر الشيخ': 'Kafr El Sheikh', كفرالشيخ: 'Kafr El Sheikh', 'kafr el sheikh': 'Kafr El Sheikh', kafrelsheikh: 'Kafr El Sheikh',
+  مطروح: 'Matrouh', matrouh: 'Matrouh',
+  الاقصر: 'Luxor', luxor: 'Luxor',
+  قنا: 'Qena', qena: 'Qena',
+  'شمال سيناء': 'North Sinai', شمالسيناء: 'North Sinai', 'north sinai': 'North Sinai', northsinai: 'North Sinai',
+  سوهاج: 'Sohag', sohag: 'Sohag',
+  // City aliases mapped to their governorates
+  المنصوره: 'Dakahlia', mansoura: 'Dakahlia',
+  الغردقه: 'Red Sea', hurghada: 'Red Sea',
+  طنطا: 'Gharbia', tanta: 'Gharbia',
+  الزقازيق: 'Sharqia', zagazig: 'Sharqia',
+  // Standalone cities
+  '6th of october': '6th of October', '6 اكتوبر': '6th of October', '6thofoctober': '6th of October',
+  'شرم الشيخ': 'Sharm El Sheikh', 'sharm el sheikh': 'Sharm El Sheikh', sharmelsheikh: 'Sharm El Sheikh',
 };
 
 function normalizeCity(input) {
@@ -384,6 +411,7 @@ function normalizeCity(input) {
 function cityFromTitle(title) {
   const normalized = normalizeArabic(title);
   for (const [key, city] of Object.entries(CITY_MAP)) {
+    if (key.length < 4) continue;
     if (normalized.includes(key)) return city;
   }
   return null;
@@ -501,7 +529,7 @@ function normalizeListing(raw) {
     ramType: parseRamType(title) ?? null,
     wattage: parseWattage(title) ?? null,
     formFactor: parseFormFactor(title) ?? null,
-    capacityGb: parseCapacityGb(title) ?? null,
+    capacityGb: parseCapacityGb(title, category === 'GPU') ?? null,
     seller: raw.seller ?? source.name,
     availability,
     firstSeen: NOW,

@@ -1,6 +1,6 @@
 import catalogData from './catalog.json';
 import type { CategoryKey } from '@/lib/categories';
-import { median } from '@/lib/deal';
+import { assessOverprice, median } from '@/lib/deal';
 import type { DealLabel } from '@/lib/deal';
 import {
   inferConditionFromQuery,
@@ -26,6 +26,7 @@ const catalog = catalogData as unknown as CatalogFile;
 const listings = catalog.listings;
 
 const productIndex = new Map<string, MarketListing[]>();
+const priceIndex = new Map<string, MarketListing[]>();
 let productCache: MarketProduct[] | null = null;
 
 for (const listing of listings) {
@@ -34,6 +35,24 @@ for (const listing of listings) {
   const group = productIndex.get(key);
   if (group) group.push(listing);
   else productIndex.set(key, [listing]);
+}
+
+/**
+ * Price comparison groups GPUs by chip model only: an ASUS RTX 3060 competes
+ * with an MSI RTX 3060. Product pages keep their brand+model grouping.
+ */
+function priceComparisonKey(listing: MarketListing): string | null {
+  if (!listing.model) return null;
+  if (listing.category === 'GPU') return slugify(listing.model);
+  return productKey(listing);
+}
+
+for (const listing of listings) {
+  const key = priceComparisonKey(listing);
+  if (!key) continue;
+  const group = priceIndex.get(key);
+  if (group) group.push(listing);
+  else priceIndex.set(key, [listing]);
 }
 
 export function getCatalog(): CatalogFile {
@@ -170,9 +189,9 @@ export function searchListings(filters: MarketSearchFilters = {}): MarketSearchR
 
 export function dealRatioForListing(listing: MarketListing): number | null {
   if (listing.priceEgp === null) return null;
-  const key = productKey(listing);
+  const key = priceComparisonKey(listing);
   if (!key) return null;
-  const peers = (productIndex.get(key) ?? []).filter(
+  const peers = (priceIndex.get(key) ?? []).filter(
     (peer) => peer.condition === listing.condition && peer.priceEgp !== null && peer.id !== listing.id,
   );
   if (peers.length < 1) return null;
@@ -182,6 +201,11 @@ export function dealRatioForListing(listing: MarketListing): number | null {
 }
 
 export function assessMarketDeal(listing: MarketListing): DealLabel | null {
+  const key = priceComparisonKey(listing);
+  const peers = key ? (priceIndex.get(key) ?? []).filter((peer) => peer.id !== listing.id) : [];
+  const overprice = assessOverprice(listing, peers);
+  if (overprice.verdict) return overprice.verdict;
+
   const ratio = dealRatioForListing(listing);
   if (ratio === null) return null;
   if (ratio <= 0.55) return 'scam';

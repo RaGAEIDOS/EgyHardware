@@ -29,6 +29,8 @@ const en = {
   },
   home: {
     kicker: 'New + used · Prices in Egyptian pounds',
+    ayah: '﴿ وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا ﴾',
+    ayahSource: 'Surah At-Talaq 65:2 — And whoever fears Allah, He will make for him a way out',
     title: 'Every PC part in Egypt, in one search',
     subtitle:
       'Search Egyptian stores and classifieds, compare prices and open the original listing. Real market data refreshed every 6 hours.',
@@ -134,6 +136,8 @@ const en = {
     sold: 'Sold',
     deal: 'Deal',
     scam: 'Suspicious price',
+    overpriced: 'Unrealistic price #way_too_expensive',
+    overpricedExtreme: 'Unrealistic price #way_too_expensive10x',
     priceDrop: 'Price drop',
     newArrival: 'New',
     outOfStock: 'Out of stock',

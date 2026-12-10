@@ -58,6 +58,10 @@ export default function HomePage() {
         <div className="aurora absolute inset-0 opacity-90" aria-hidden="true" />
         <div className="absolute inset-0 bg-grid opacity-40 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black,transparent)]" />
         <div className="container-page relative pb-10 pt-12 text-center sm:pb-14 sm:pt-16">
+          <div className="fade-up mx-auto mb-6 max-w-2xl">
+            <p className="text-gradient-brand text-balance text-lg font-extrabold leading-9 sm:text-xl">{dict.home.ayah}</p>
+            <p className="mt-1 text-[11px] font-medium text-muted-foreground/90">{dict.home.ayahSource}</p>
+          </div>
           <div className="fade-up flex flex-wrap items-center justify-center gap-2">
             <span className="chip border-primary/30 bg-primary/10 text-primary">
               <span className="relative flex h-2 w-2">

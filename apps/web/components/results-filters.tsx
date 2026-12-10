@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Dictionary, Lang } from '@/lib/i18n/config';
 import { CATEGORIES, CATEGORY_LABELS } from '@/lib/categories';
 import type { MarketSearchFilters, SearchFacets } from '@/lib/market/types';
+import { EGYPT_GOVERNORATES, GOVERNORATE_NAMES, formatCity } from '@/lib/market/cities';
 import { getSourceName } from '@/lib/market/sources';
 import { buildSearchQuery, searchHref } from '@/lib/market/params';
 import { SlidersIcon } from './icons';
@@ -29,6 +30,14 @@ function FilterForm({
     'mt-1 h-10 w-full rounded-lg border border-border bg-background px-2.5 text-sm outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/10';
   const labelClass = 'block text-xs font-semibold text-muted-foreground';
   const clearHref = searchHref(basePath, {}, { q: filters.q });
+  const cityCounts = new Map(facets.cities.map((city) => [city.value, city.count]));
+  const cityOptions = [
+    ...EGYPT_GOVERNORATES.map((governorate) => ({
+      value: governorate.en,
+      count: cityCounts.get(governorate.en) ?? 0,
+    })),
+    ...facets.cities.filter((city) => !GOVERNORATE_NAMES.has(city.value)),
+  ];
 
   return (
     <form action={basePath} method="get" className="space-y-4">
@@ -81,9 +90,10 @@ function FilterForm({
         </label>
         <select id="filter-city" name="city" defaultValue={filters.city ?? ''} className={selectClass}>
           <option value="">{dict.results.allCities}</option>
-          {facets.cities.map((city) => (
+          {cityOptions.map((city) => (
             <option key={city.value} value={city.value}>
-              {city.value} ({city.count})
+              {formatCity(city.value, lang) ?? city.value}
+              {city.count > 0 ? ` (${city.count})` : ''}
             </option>
           ))}
         </select>
