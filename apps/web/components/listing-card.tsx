@@ -173,11 +173,11 @@ export function ListingCard({ listing, dealLabel = null, peerCount, productHref 
             </span>
           </div>
 
-          <div className="mt-3 flex items-stretch gap-2">
+          <div className="mt-3 flex flex-wrap items-stretch gap-2">
             {productHref ? (
               <Link
                 href={productHref}
-                className="btn-ghost h-9 flex-1 rounded-lg px-2 text-xs"
+                className="btn-ghost min-h-9 min-w-[5.5rem] flex-1 rounded-lg px-2 py-1.5 text-xs leading-tight"
               >
                 {t('listing.viewProduct')}
               </Link>
@@ -186,10 +186,10 @@ export function ListingCard({ listing, dealLabel = null, peerCount, productHref 
               href={listing.url}
               target="_blank"
               rel="noopener noreferrer nofollow"
-              className="btn-brand h-9 flex-1 rounded-lg px-2 text-xs"
+              className="btn-brand min-h-9 min-w-[5.5rem] flex-1 rounded-lg px-2 py-1.5 text-xs leading-tight"
             >
               {t('listing.viewOriginal')}
-              <ExternalLinkIcon className="h-3.5 w-3.5" />
+              <ExternalLinkIcon className="h-3.5 w-3.5 shrink-0" />
             </a>
           </div>
         </div>
