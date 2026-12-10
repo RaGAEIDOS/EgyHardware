@@ -765,6 +765,68 @@ async function crawlOpenSooq(feed) {
   return out;
 }
 
+/* Rigawy: collect public listing URLs from index pages + sitemap, then read
+   the structured JSON-LD Product block on each listing detail page. */
+async function crawlRigawy(feed) {
+  const out = [];
+  const seenLinks = new Set();
+  const links = [];
+
+  for (const page of feed.pages) {
+    try {
+      const html = await fetchText(page.url, { timeout: 30000, retries: 1 });
+      for (const [, href] of html.matchAll(/href="(\/en\/listings\/[^"#?]+-ID[a-f0-9-]{36})"/g)) {
+        if (seenLinks.has(href)) continue;
+        seenLinks.add(href);
+        links.push(href);
+      }
+    } catch (error) {
+      feed.errors.push(`${page.url}: ${error.message}`);
+    }
+    await new Promise((resolve) => setTimeout(resolve, 400));
+  }
+
+  try {
+    const xml = await fetchText('https://rigawy.com/sitemap.xml', { timeout: 30000, retries: 1 });
+    for (const [, href] of xml.matchAll(/<loc>(https:\/\/rigawy\.com\/en\/listings\/[^<]+)<\/loc>/g)) {
+      const path = new URL(href).pathname;
+      if (seenLinks.has(path)) continue;
+      seenLinks.add(path);
+      links.push(path);
+    }
+  } catch (error) {
+    feed.errors.push(`sitemap: ${error.message}`);
+  }
+
+  for (const href of links.slice(0, feed.max)) {
+    try {
+      const html = await fetchText(`https://rigawy.com${href}`, { timeout: 30000, retries: 1 });
+      const nodes = flattenJsonLd(extractJsonLd(html));
+      const product = nodes.find((node) => String(node['@type']).includes('Product'));
+      if (!product?.name) continue;
+      const offers = Array.isArray(product.offers?.offers) ? product.offers.offers : [product.offers];
+      const offer = offers.find((entry) => entry && entry.price) ?? offers[0];
+      const image = Array.isArray(product.image) ? product.image[0] : product.image;
+      out.push({
+        sourceId: feed.sourceId,
+        title: product.name,
+        url: offer?.url ?? product.url ?? `https://rigawy.com${href}`,
+        priceEgp: parsePrice(offer?.price ?? null),
+        imageUrl: typeof image === 'string' ? image : null,
+        city: null,
+        condition: detectCondition(`${product.name} ${offer?.itemCondition ?? ''}`, 'used'),
+        defaultCondition: 'used',
+        availability: jsonLdAvailability(offer?.availability),
+        storeCategories: product.category ? [product.category] : [],
+      });
+    } catch (error) {
+      feed.errors.push(`${href}: ${error.message}`);
+    }
+    await new Promise((resolve) => setTimeout(resolve, 350));
+  }
+  return out;
+}
+
 /* ------------------------------------------------------------------ */
 /* Google Programmable Search (optional)                               */
 /* ------------------------------------------------------------------ */
@@ -947,9 +1009,76 @@ const FEEDS = [
     errors: [],
   },
   {
+    type: 'woo',
+    sourceId: 'laptopmasr',
+    base: 'https://laptopmasr.com',
+    pages: 2,
+    max: 140,
+    defaultCondition: 'used',
+    errors: [],
+  },
+  {
+    type: 'woo',
+    sourceId: 'top10-eg',
+    base: 'https://top10-eg.com',
+    pages: 2,
+    max: 120,
+    defaultCondition: 'used',
+    errors: [],
+  },
+  {
+    type: 'woo',
+    sourceId: 'olaps',
+    base: 'https://olaps.net',
+    pages: 2,
+    max: 110,
+    defaultCondition: 'used',
+    errors: [],
+  },
+  {
+    type: 'woo',
+    sourceId: 'digital-computer',
+    base: 'https://digital.com.eg',
+    pages: 2,
+    max: 60,
+    defaultCondition: 'used',
+    errors: [],
+  },
+  {
+    type: 'shopify',
+    sourceId: 'dar-elcomputer',
+    base: 'https://dar-elcomputer.com',
+    pages: 2,
+    max: 120,
+    defaultCondition: 'used',
+    defaultCity: 'Ismailia',
+    errors: [],
+  },
+  {
+    type: 'rigawy',
+    sourceId: 'rigawy',
+    max: 110,
+    errors: [],
+    pages: [
+      { url: 'https://rigawy.com/en/listings' },
+      { url: 'https://rigawy.com/en/listings?category=Spare%20Parts%20%26%20Scrap' },
+      { url: 'https://rigawy.com/en/c/gpus' },
+      { url: 'https://rigawy.com/en/c/cpus' },
+      { url: 'https://rigawy.com/en/c/ram' },
+      { url: 'https://rigawy.com/en/c/motherboards' },
+      { url: 'https://rigawy.com/en/c/power-supplies' },
+      { url: 'https://rigawy.com/en/c/cases' },
+      { url: 'https://rigawy.com/en/c/cooling' },
+      { url: 'https://rigawy.com/en/c/gaming-pcs' },
+      { url: 'https://rigawy.com/en/c/monitor' },
+      { url: 'https://rigawy.com/en/c/peripheral-parts' },
+      { url: 'https://rigawy.com/en/c/bundles' },
+    ],
+  },
+  {
     type: 'yojad',
     sourceId: 'yojad',
-    max: 150,
+    max: 260,
     errors: [],
     pages: [
       { url: 'https://www.yojad.com/ar-eg/computers-laptops/cairo', city: 'Cairo', category: 'Laptop' },
@@ -959,6 +1088,14 @@ const FEEDS = [
       { url: 'https://www.yojad.com/ar-eg/computers-laptops/computer-monitors/alexandria', city: 'Alexandria', category: 'Monitor' },
       { url: 'https://www.yojad.com/ar-eg/computers-laptops/desktop-computers/alexandria', city: 'Alexandria', category: 'Prebuilt PC' },
       { url: 'https://www.yojad.com/ar-eg/computers-laptops/accessories/alexandria', city: 'Alexandria', category: 'Peripherals' },
+      { url: 'https://www.yojad.com/ar-eg/computers-laptops/pc-parts/cairo', city: 'Cairo' },
+      { url: 'https://www.yojad.com/ar-eg/computers-laptops/computer-monitors/cairo', city: 'Cairo', category: 'Monitor' },
+      { url: 'https://www.yojad.com/ar-eg/computers-laptops/desktop-computers/cairo', city: 'Cairo', category: 'Prebuilt PC' },
+      { url: 'https://www.yojad.com/ar-eg/computers-laptops/accessories/cairo', city: 'Cairo', category: 'Peripherals' },
+      { url: 'https://www.yojad.com/ar-eg/computers-laptops/pc-parts/giza', city: 'Giza' },
+      { url: 'https://www.yojad.com/ar-eg/computers-laptops/computer-monitors/giza', city: 'Giza', category: 'Monitor' },
+      { url: 'https://www.yojad.com/ar-eg/computers-laptops/desktop-computers/giza', city: 'Giza', category: 'Prebuilt PC' },
+      { url: 'https://www.yojad.com/ar-eg/computers-laptops/accessories/giza', city: 'Giza', category: 'Peripherals' },
       { url: 'https://www.yojad.com/ar-eg/computers-laptops/laptops', category: 'Laptop' },
       { url: 'https://www.yojad.com/ar-eg/computers-laptops/laptops?page=2', category: 'Laptop' },
       { url: 'https://www.yojad.com/ar-eg/computers-laptops/laptops?page=3', category: 'Laptop' },
@@ -973,7 +1110,7 @@ const FEEDS = [
   {
     type: 'opensooq',
     sourceId: 'opensooq-eg',
-    max: 280,
+    max: 700,
     errors: [],
     pages: [
       { url: 'https://eg.opensooq.com/en/cairo/computers-and-laptops/computer-parts-and-components', city: 'Cairo' },
@@ -994,6 +1131,30 @@ const FEEDS = [
       { url: 'https://eg.opensooq.com/en/alexandria/computers-and-laptops/monitors', city: 'Alexandria', category: 'Monitor' },
       { url: 'https://eg.opensooq.com/en/alexandria/computers-and-laptops/accessories', city: 'Alexandria' },
       { url: 'https://eg.opensooq.com/en/alexandria/computers-and-laptops/keyboards', city: 'Alexandria', category: 'Peripherals' },
+      { url: 'https://eg.opensooq.com/en/cairo/computers-and-laptops/graphic-cards', city: 'Cairo', category: 'GPU' },
+      { url: 'https://eg.opensooq.com/en/cairo/computers-and-laptops/processors-cpu', city: 'Cairo', category: 'CPU' },
+      { url: 'https://eg.opensooq.com/en/cairo/computers-and-laptops/memory-ram', city: 'Cairo', category: 'RAM' },
+      { url: 'https://eg.opensooq.com/en/cairo/computers-and-laptops/motherboards', city: 'Cairo', category: 'Motherboard' },
+      { url: 'https://eg.opensooq.com/en/cairo/computers-and-laptops/hard-drives', city: 'Cairo', category: 'HDD' },
+      { url: 'https://eg.opensooq.com/en/cairo/computers-and-laptops/power-supplies', city: 'Cairo', category: 'PSU' },
+      { url: 'https://eg.opensooq.com/en/cairo/computers-and-laptops/fans-and-cooling', city: 'Cairo', category: 'Cooling' },
+      { url: 'https://eg.opensooq.com/en/cairo/computers-and-laptops/cases-and-towers', city: 'Cairo', category: 'Case' },
+      { url: 'https://eg.opensooq.com/en/alexandria/computers-and-laptops/graphic-cards', city: 'Alexandria', category: 'GPU' },
+      { url: 'https://eg.opensooq.com/en/alexandria/computers-and-laptops/processors-cpu', city: 'Alexandria', category: 'CPU' },
+      { url: 'https://eg.opensooq.com/en/alexandria/computers-and-laptops/memory-ram', city: 'Alexandria', category: 'RAM' },
+      { url: 'https://eg.opensooq.com/en/alexandria/computers-and-laptops/motherboards', city: 'Alexandria', category: 'Motherboard' },
+      { url: 'https://eg.opensooq.com/en/alexandria/computers-and-laptops/hard-drives', city: 'Alexandria', category: 'HDD' },
+      { url: 'https://eg.opensooq.com/en/alexandria/computers-and-laptops/power-supplies', city: 'Alexandria', category: 'PSU' },
+      { url: 'https://eg.opensooq.com/en/alexandria/computers-and-laptops/fans-and-cooling', city: 'Alexandria', category: 'Cooling' },
+      { url: 'https://eg.opensooq.com/en/alexandria/computers-and-laptops/cases-and-towers', city: 'Alexandria', category: 'Case' },
+      { url: 'https://eg.opensooq.com/en/giza/computers-and-laptops/graphic-cards', city: 'Giza', category: 'GPU' },
+      { url: 'https://eg.opensooq.com/en/giza/computers-and-laptops/processors-cpu', city: 'Giza', category: 'CPU' },
+      { url: 'https://eg.opensooq.com/en/giza/computers-and-laptops/memory-ram', city: 'Giza', category: 'RAM' },
+      { url: 'https://eg.opensooq.com/en/giza/computers-and-laptops/motherboards', city: 'Giza', category: 'Motherboard' },
+      { url: 'https://eg.opensooq.com/en/giza/computers-and-laptops/hard-drives', city: 'Giza', category: 'HDD' },
+      { url: 'https://eg.opensooq.com/en/giza/computers-and-laptops/power-supplies', city: 'Giza', category: 'PSU' },
+      { url: 'https://eg.opensooq.com/en/giza/computers-and-laptops/fans-and-cooling', city: 'Giza', category: 'Cooling' },
+      { url: 'https://eg.opensooq.com/en/giza/computers-and-laptops/cases-and-towers', city: 'Giza', category: 'Case' },
     ],
   },
 ];
@@ -1020,6 +1181,7 @@ async function main() {
       else if (feed.type === 'opencart') raw = await crawlOpenCart(feed);
       else if (feed.type === 'yojad') raw = await crawlYojad(feed);
       else if (feed.type === 'opensooq') raw = await crawlOpenSooq(feed);
+      else if (feed.type === 'rigawy') raw = await crawlRigawy(feed);
       else raw = [];
       const normalized = raw.map(normalizeListing).filter(Boolean);
       const capped = [];

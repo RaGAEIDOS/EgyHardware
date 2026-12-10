@@ -20,7 +20,7 @@ EgyHardware يجمع إعلانات قطع الكمبيوتر من متاجر و
 - **أسعار بالجنيه المصري**، وروابط `rel="noopener noreferrer nofollow"` إلى الإعلان الأصلي.
 - **مقارنة على مستوى المنتج**: صفحة لكل منتج تجمع العروض من أكثر من مصدر.
 - **استوديو تجميع PC**: اختيار كل قطعة، حساب الإجمالي، فحص التوافق، حفظ التجميعة ومشاركتها برابط.
-- **دليل 48 مصدراً مصرياً** مع حالة التغطية وروابط البحث المباشرة.
+- **دليل 54 مصدراً مصرياً** مع حالة التغطية وروابط البحث المباشرة.
 - **عربي أولاً (RTL)** مع تبديل إنجليزي، وضع داكن، وتصميم يبدأ من الموبايل.
 - **تحديث كتالوج تلقائي كل 3 ساعات** عبر GitHub Actions.
 - **عداد زائرين الآن**: عدّاد مباشر للجلسات النشطة في المتصفح، يحدّث كل 30 ثانية.
@@ -82,7 +82,7 @@ npm run catalog
 
 ### المصادر
 
-دليل المصادر في `apps/web/lib/market/sources.json` ويشمل 48 موقعاً/مجموعة مصرية. بعض المصادر توفر صفحات عامة قابلة للقراءة، وبعضها (Dubizzle وAmazon وFacebook وB.TECH وغيرها) يظهر كرابط بحث مباشر فقط لأن القراءة الآلية محجوبة أو غير مسموحة. صفحة `/sources` تعرض التغطية الحالية لكل مصدر.
+دليل المصادر في `apps/web/lib/market/sources.json` ويشمل 54 موقعاً/مجموعة مصرية. بعض المصادر توفر صفحات عامة قابلة للقراءة، وبعضها (Dubizzle وAmazon وFacebook وB.TECH وغيرها) يظهر كرابط بحث مباشر فقط لأن القراءة الآلية محجوبة أو غير مسموحة. صفحة `/sources` تعرض التغطية الحالية لكل مصدر.
 
 ### استوديو التجميع
 
@@ -136,7 +136,7 @@ EgyHardware unifies PC hardware listings from Egyptian stores and classifieds in
 - **EGP prices** and outbound links marked `rel="noopener noreferrer nofollow"`.
 - **Product-level comparison** pages that group offers across sources.
 - **PC build studio**: pick every part, calculate the total, check compatibility, save and share builds.
-- **48-source Egyptian directory** with coverage state and direct search links.
+- **54-source Egyptian directory** with coverage state and direct search links.
 - **Arabic-first RTL** with an English toggle, dark mode and mobile-first layout.
 - **Automatic catalog refresh every 3 hours** through GitHub Actions.
 - **Live visitors now**: real-time badge for active sessions (random browser id, heartbeat every 30 seconds).
@@ -198,7 +198,7 @@ npm run catalog
 
 ### Sources
 
-The source directory lives in `apps/web/lib/market/sources.json` and covers 48 Egyptian stores, classifieds and groups. Some expose public pages we can read; others (Dubizzle, Amazon, Facebook, B.TECH and more) are search-link only because automated reading is blocked or not permitted. `/sources` shows current coverage per source.
+The source directory lives in `apps/web/lib/market/sources.json` and covers 54 Egyptian stores, classifieds and groups. Some expose public pages we can read; others (Dubizzle, Amazon, Facebook, B.TECH and more) are search-link only because automated reading is blocked or not permitted. `/sources` shows current coverage per source.
 
 ### PC build studio
 
