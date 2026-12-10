@@ -929,7 +929,7 @@ const FEEDS = [
     max: 160,
     category: '254',
     defaultCondition: 'used',
-    defaultCity: 'Cairo',
+    defaultCity: 'Alexandria',
     errors: [],
   },
   {
@@ -949,7 +949,7 @@ const FEEDS = [
     pages: 2,
     max: 80,
     defaultCondition: 'new',
-    defaultCity: 'Cairo',
+    defaultCity: 'Alexandria',
     errors: [],
   },
   {
@@ -989,7 +989,7 @@ const FEEDS = [
     pages: 3,
     max: 150,
     defaultCondition: 'new',
-    defaultCity: 'Cairo',
+    defaultCity: 'Alexandria',
     errors: [],
   },
   {
@@ -1020,6 +1020,7 @@ const FEEDS = [
     pages: 2,
     max: 140,
     defaultCondition: 'used',
+    defaultCity: 'Cairo',
     errors: [],
   },
   {
@@ -1029,6 +1030,7 @@ const FEEDS = [
     pages: 2,
     max: 120,
     defaultCondition: 'used',
+    defaultCity: 'Cairo',
     errors: [],
   },
   {
@@ -1038,6 +1040,7 @@ const FEEDS = [
     pages: 2,
     max: 110,
     defaultCondition: 'used',
+    defaultCity: 'Cairo',
     errors: [],
   },
   {
@@ -1119,7 +1122,7 @@ const FEEDS = [
     pages: 3,
     max: 150,
     defaultCondition: 'new',
-    defaultCity: 'Cairo',
+    defaultCity: 'Giza',
     errors: [],
   },
   {
@@ -1149,7 +1152,7 @@ const FEEDS = [
     pages: 2,
     max: 100,
     defaultCondition: 'new',
-    defaultCity: 'Cairo',
+    defaultCity: 'Giza',
     errors: [],
   },
   {
@@ -1159,7 +1162,7 @@ const FEEDS = [
     pages: 2,
     max: 100,
     defaultCondition: 'new',
-    defaultCity: 'Cairo',
+    defaultCity: '6th of October',
     errors: [],
   },
   {
